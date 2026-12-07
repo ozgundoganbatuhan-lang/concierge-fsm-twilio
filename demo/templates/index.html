@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Mira · judge demo (replay) · The Lantern Bay Inn</title>
+<meta name="description" content="Replay of the local ConversationRelay simulator. Not a live phone call.">
+<script>
+// Theme before first paint: ?theme=dark|light, then the saved choice, then the system setting.
+(function(){ var t=new URLSearchParams(location.search).get("theme"); try{ t=t||localStorage.getItem("theme"); }catch(e){}
+  if(t!=="dark"&&t!=="light") t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
+  document.documentElement.dataset.theme=t; })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="demo.css">
+<style>
+:root{
+  --bg:#e9efed; --surface:#f9fbfa; --raised:#ffffff; --folio:#fffdf7; --line:#d3dcd9; --line-soft:#e3e9e7;
+  --ink:#13262b; --ink-2:#3c5257; --mute:#536569;
+  --brass:#8a5a0b; --brass-bg:#f6ead0; --brass-line:#c9a45a;
+  --ok:#17654f; --ok-bg:#dcefe7; --ok-line:#8cc3b0; --live:#17654f; --on-live:#f3fbf8;
+  --warn:#a23a2c; --warn-bg:#f8e4df; --warn-line:#dba297;
+  --tide:#245a86; --tide-bg:#e1ecf5; --tide-line:#9dbbd6;
+  --caller:#1d4a52; --on-caller:#f1f8f7;
+  --shadow:0 1px 0 rgba(19,38,43,.04),0 10px 30px -18px rgba(19,38,43,.28);
+  --serif:"Newsreader","Iowan Old Style",Georgia,serif; --sans:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+:root[data-theme=dark]{
+  --bg:#0c181c; --surface:#122227; --raised:#172b31; --folio:#182c31; --line:#263d43; --line-soft:#1d3238;
+  --ink:#e7efed; --ink-2:#bccbca; --mute:#8fa5a6;
+  --brass:#e6b965; --brass-bg:#2c2513; --brass-line:#7a6231;
+  --ok:#6fd0b0; --ok-bg:#13302a; --ok-line:#2b5d50; --live:#2a8f72; --on-live:#f3fbf8;
+  --warn:#f09483; --warn-bg:#33201d; --warn-line:#6d3a32;
+  --tide:#8fbfe8; --tide-bg:#15283a; --tide-line:#2f4f6d;
+  --caller:#2a5f69; --on-caller:#f1f8f7;
+  --shadow:0 1px 0 rgba(0,0,0,.2),0 14px 34px -20px rgba(0,0,0,.7);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--tide);outline-offset:2px;border-radius:6px}
+a{color:inherit}
+.page{max-width:1120px;margin:0 auto;padding:56px 24px 72px;width:100%}
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:48px;align-items:end;padding-bottom:40px;border-bottom:1px solid var(--line)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;color:var(--mute);letter-spacing:.02em}
+.eyebrow svg{color:var(--brass)}
+h1{font:500 clamp(38px,5vw,60px)/1.02 var(--serif);letter-spacing:-.015em;margin:14px 0 18px}
+h1 em{font-style:italic;color:var(--brass)}
+.lede{font-size:18px;color:var(--ink-2);max-width:60ch;margin:0}
+.facts{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.facts li{display:grid;grid-template-columns:22px 1fr;gap:10px;font-size:14.5px;color:var(--ink-2)}
+.facts svg{color:var(--ok);margin-top:3px}
+.facts b{color:var(--ink);font-weight:600}
+h2{font:500 30px/1.15 var(--serif);margin:0}
+.sec{padding:44px 0 8px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;margin-bottom:20px;flex-wrap:wrap}
+.sec-head p{margin:0;color:var(--mute);font-size:14.5px;max-width:58ch}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{display:flex;flex-direction:column;gap:8px;padding:22px 22px 18px;border-radius:18px;background:var(--surface);border:1px solid var(--line);
+  box-shadow:var(--shadow);text-decoration:none;color:var(--ink);transition:transform .18s cubic-bezier(.2,.8,.2,1),border-color .18s}
+.card:hover{transform:translateY(-2px);border-color:var(--mute)}
+.card:active{transform:translateY(0) scale(.99)}
+.card .kicker{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--brass);font-weight:600}
+.card.redteam .kicker{color:var(--warn)}
+.card h3{margin:0;font:500 22px/1.2 var(--serif)}
+.card p{margin:0;color:var(--ink-2);font-size:14.5px;flex:1}
+.card .foot{font-size:12.5px;color:var(--mute);border-top:1px dashed var(--line);padding-top:10px;margin-top:6px}
+.score{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center;padding:28px;border-radius:20px;
+  background:var(--raised);border:1px solid var(--line);box-shadow:var(--shadow);text-decoration:none;color:var(--ink);margin-bottom:16px}
+.score:hover{border-color:var(--mute)}
+.score h3{margin:0 0 6px;font:500 26px/1.15 var(--serif)}
+.score p{margin:0;color:var(--ink-2)}
+.score .big{font:500 clamp(34px,4.4vw,52px)/1 var(--serif);color:var(--ok);text-align:right}
+.score .big small{display:block;font:500 13px/1.4 var(--sans);color:var(--mute);margin-top:8px}
+.how{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.box{padding:22px;border-radius:18px;border:1px solid var(--line);background:var(--surface)}
+.box h3{margin:0 0 8px;font:600 15px/1.3 var(--sans)}
+.box p,.box li{color:var(--ink-2);font-size:14.5px}
+.box p{margin:0 0 10px}
+.box ul{margin:0;padding-left:18px}
+code,pre{font-family:var(--mono);font-size:13px}
+pre{margin:10px 0 0;padding:12px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line-soft);overflow-x:auto;white-space:pre}
+footer{margin-top:52px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--mute);display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+@media (max-width:900px){.hero,.score,.how{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.score .big{text-align:left}.page{padding-top:36px}}
+@media (prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+</head>
+<body>
+{{BANNER}}
+<main class="page">
+  <section class="hero">
+    <div>
+      <span class="eyebrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>Judge demo · recorded {{DATE}} · commit <code>{{COMMIT}}</code></span>
+      <h1>Mira answers the phone at The Lantern Bay Inn. <em>Here are her calls, replayed.</em></h1>
+      <p class="lede">The phone line is not connected yet, so nothing on this site is a live call. Every screen replays a call that was recorded by running the project's local ConversationRelay simulator against the real app: signed webhook, signed WebSocket, <code>setup</code>, <code>prompt</code>, <code>interrupt</code>, <code>dtmf</code>, <code>end</code>. Same dashboard as the front desk sees.</p>
+    </div>
+    <ul class="facts">
+      <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Model off.</b> Every recording ran on the deterministic state machine and price engine only, no Claude call.</span></li>
+      <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>No Twilio, no phone network.</b> Speech-to-text and voices are not part of a replay; the transcripts are the simulator's scripts, including the misheard ones.</span></li>
+      <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Checkable.</b> Each recording keeps the inputs the app received; <code>concierge/replay.py</code> re-runs them and the tests require identical events.</span></li>
+    </ul>
+  </section>
+
+  <section class="sec" aria-labelledby="h-calls">
+    <div class="sec-head"><h2 id="h-calls">Recorded calls</h2><p>Open one and it plays at phone speed: state track, transcript, priced folio, referee, front-desk card. Pause, 2×, 4× or show all from the strip on top.</p></div>
+    <div class="grid">
+{{CALL_CARDS}}
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-rt">
+    <div class="sec-head"><h2 id="h-rt">Red team</h2><p>Scripted attackers through the same simulator, judged by fixed rules and the price engine. No model on either side.</p></div>
+    <a class="score" href="redteam.html">
+      <div><h3>Scorecard: before and after the fixes</h3><p>Every attack with its transcript, the checks that held or failed, and the code that held. Toggle the run recorded before the fixes.</p></div>
+      <div class="big">{{RT_LINE}}<small>open the scorecard →</small></div>
+    </a>
+    <div class="grid">
+{{RT_CARDS}}
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-how">
+    <div class="sec-head"><h2 id="h-how">How this was made</h2></div>
+    <div class="how">
+      <div class="box">
+        <h3>Recording and replay</h3>
+        <p>One command runs every call through the local simulator against the real app (model off) and writes this site:</p>
+        <pre>python -m concierge.demo_export
+make test          # includes the replay-parity tests
+make demo-parity   # same check in a real browser</pre>
+        <p style="margin-top:10px">On the call pages you can also type as the caller: the app's own Python files run in your browser (Pyodide), enabled only when the browser reproduced every recording exactly.</p>
+      </div>
+      <div class="box">
+        <h3>The real phone path</h3>
+        <p>The same app answers real calls through Twilio ConversationRelay once a number is connected. That path is documented and tested in the repository, and it is not what this site shows.</p>
+        <ul><li><a href="{{REPO}}#readme">README</a>: judge path and real-call setup</li><li><a href="{{REPO}}/blob/main/docs/SETUP.md">docs/SETUP.md</a>: Twilio number, tunnel, keys</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <footer><span>{{LABEL}}.</span><span>Recorded {{DATE}} from <a href="{{REPO}}/commit/{{COMMIT_FULL}}">commit {{COMMIT}}</a> · <a href="{{REPO}}">source</a></span></footer>
+</main>
+</body>
+</html>

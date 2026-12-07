@@ -8,3 +8,6 @@ __pycache__/
 .DS_Store
 # draft videos, voice samples and their working notes (local only)
 docs/video/draft/
+
+# Vercel link of the judge demo (local only)
+.vercel/

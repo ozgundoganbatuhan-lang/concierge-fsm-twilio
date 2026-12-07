@@ -1,4 +1,4 @@
-.PHONY: install test run sim demo demo-claude sim-call bench sim-video redteam
+.PHONY: install test run sim demo demo-claude sim-call bench sim-video redteam demo-site demo-parity demo-deploy
 install:
 	python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 test:
@@ -23,3 +23,12 @@ sim-video:
 # open /redteam on a running server to see it.
 redteam:
 	.venv/bin/python -m concierge.redteam --variants 2
+# Public judge demo: a static REPLAY of simulator calls (no phone, no Twilio, no model), in demo/site.
+# demo-site records the calls + a red-team run; demo-parity proves the in-browser engine reproduces
+# every recording (needs Node + Playwright via NODE_PATH, and cdn.jsdelivr.net for Pyodide).
+demo-site:
+	.venv/bin/python -m concierge.demo_export
+demo-parity:
+	node scripts/demo_parity.cjs demo/site
+demo-deploy:
+	cd demo/site && npx vercel --prod --yes
