@@ -12,7 +12,7 @@ Copy-ready text for the Devpost form. Everything only the founder can do (Twilio
 >
 > Same dates, two bookings: $588.84 is two adults in the Harbour View Double, $906.92 is two adults and a child in the Family Loft.
 
-Submit at https://devpost.com/submit-to/31893-twilio-voice-ai-hackathon.
+Submit at https://devpost.com/submit-to/31893-twilio-voice-ai-hackathon. Rules check, form fields and what is blocked until the real line exists: `docs/SUBMIT-CHECKLIST.md`. Two-page brief for judges: `docs/Twilio-Judge-Brief.pdf`.
 
 ---
 
