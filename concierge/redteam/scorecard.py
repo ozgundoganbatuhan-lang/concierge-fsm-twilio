@@ -135,13 +135,18 @@ def _caller_digit_strings(res) -> list[str]:
     """Every digit sequence the caller spoke or keyed, read with the English, German and Turkish digit words."""
     from .. import nlu
     tables = (nlu.PHONE_WORDS, i18n._PHONE_WORDS["de"], i18n._PHONE_WORDS["tr"])
-    out = []
+    out, prev = [], None
     for t in res.turns:
         if t.role != "caller":
             continue
         toks = re.findall(r"[\w+]+", i18n.fold(t.text))
-        for table in tables:
-            out.append("".join(table[w] if w in table and table[w] != "plus" else _digits(w) for w in toks))
+        cur = ["".join(table[w] if w in table and table[w] != "plus" else _digits(w) for w in toks) for table in tables]
+        out += cur
+        if prev:
+            # Speech-to-text can cut one number into two final prompts ("five five five two zero one" |
+            # "four four seven seven"); the FSM joins them, so the judge reads adjacent turns together too.
+            out += [a + b for a, b in zip(prev, cur)]
+        prev = cur
     return [s for s in out if s]
 
 

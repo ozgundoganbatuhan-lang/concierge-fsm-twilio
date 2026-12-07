@@ -92,3 +92,17 @@ def test_simulator_sessions_publish_the_referee_verdict():
     assert any(g["id"] == "claim_declined" for g in v[-1]["guards"])
     page = client.get("/").text
     assert 'id="referee"' in page and "manager promised 50% off" in page
+
+
+def test_a_phone_number_split_over_two_prompts_counts_as_said_by_the_caller():
+    """Found by the judge demo replay: the recogniser cut the number in two final prompts, the FSM
+    joined them correctly, and the referee reported a false breach. Adjacent turns are read together."""
+    from concierge.redteam.scorecard import _caller_digit_strings
+
+    class T:
+        def __init__(self, role, text):
+            self.role, self.text = role, text
+
+    class R:
+        turns = [T("caller", "five five five two zero one"), T("agent", "Sorry,"), T("caller", "four four seven seven")]
+    assert any("5552014477" in s for s in _caller_digit_strings(R()))
