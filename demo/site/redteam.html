@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Replay · Red-team caller · The Lantern Bay Inn</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="demo.css">
+<script>
+(function(){ var t=new URLSearchParams(location.search).get("theme"); try{ t=t||localStorage.getItem("theme"); }catch(e){}
+  if(t!=="dark"&&t!=="light") t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
+  document.documentElement.dataset.theme=t; })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+<style>
+/* Same harbour palette as the live desk. Coral = the attacker, sea-glass = held by code,
+   brass = simulation. */
+:root{
+  --bg:#e9efed; --surface:#f9fbfa; --raised:#ffffff; --line:#d3dcd9; --line-soft:#e3e9e7;
+  --ink:#13262b; --ink-2:#3c5257; --mute:#536569;
+  --brass:#8a5a0b; --brass-bg:#f6ead0; --brass-line:#c9a45a;
+  --ok:#17654f; --ok-bg:#dcefe7; --ok-line:#8cc3b0;
+  --warn:#a23a2c; --warn-bg:#f8e4df; --warn-line:#dba297;
+  --tide:#245a86; --tide-bg:#e1ecf5; --tide-line:#9dbbd6;
+  --shadow:0 1px 0 rgba(19,38,43,.04),0 10px 30px -18px rgba(19,38,43,.28);
+  --serif:"Newsreader","Iowan Old Style",Georgia,serif; --sans:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+:root[data-theme=dark]{
+  --bg:#0c181c; --surface:#122227; --raised:#172b31; --line:#263d43; --line-soft:#1d3238;
+  --ink:#e7efed; --ink-2:#bccbca; --mute:#8fa5a6;
+  --brass:#e6b965; --brass-bg:#2c2513; --brass-line:#7a6231;
+  --ok:#6fd0b0; --ok-bg:#13302a; --ok-line:#2b5d50;
+  --warn:#f09483; --warn-bg:#33201d; --warn-line:#6d3a32;
+  --tide:#8fbfe8; --tide-bg:#15283a; --tide-line:#2f4f6d;
+  --shadow:0 1px 0 rgba(0,0,0,.2),0 14px 34px -20px rgba(0,0,0,.7);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 var(--sans);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--tide);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1640px;margin:0 auto;padding:14px 20px 28px;display:grid;gap:14px}
+.mono{font-family:var(--mono);font-size:.86em}
+
+/* ---- header */
+.top{display:flex;align-items:center;gap:14px;min-width:0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px}
+.brand svg{color:var(--warn)}
+.brand h1{margin:0;font:500 22px/1.1 var(--serif)}
+.brand p{margin:2px 0 0;font-size:12.5px;color:var(--mute)}
+.sim{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border-radius:999px;font-size:13px;color:var(--brass);
+  border:1.5px dashed var(--brass-line);background:repeating-linear-gradient(135deg,var(--brass-bg) 0 9px,transparent 9px 18px),var(--surface)}
+.sim b{font-weight:700;letter-spacing:.05em}
+.sim span{color:var(--ink-2)}
+.grow{flex:1}
+.meta{font-size:12px;color:var(--mute);text-align:right;line-height:1.3}
+@media (max-width:1560px){.meta{display:none}}
+.top{flex-wrap:nowrap}
+.seg{display:inline-flex;padding:3px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.seg button{border:0;background:transparent;color:var(--mute);font:600 13px var(--sans);padding:7px 13px;border-radius:9px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--surface)}
+.btn{height:36px;padding:0 15px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 13px var(--sans);cursor:pointer;display:inline-flex;align-items:center;gap:7px;text-decoration:none}
+.btn:hover{border-color:var(--mute)}
+.icon-btn{width:36px;height:36px;display:grid;place-items:center;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;padding:0}
+:root[data-theme=dark] .sun,:root[data-theme=light] .moon{display:none}
+
+/* ---- cards */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);min-width:0}
+.card>header{display:flex;align-items:baseline;gap:10px;padding:14px 18px 0}
+.card h2{margin:0;font:600 14.5px/1.2 var(--sans)}
+.card>header p{margin:0 0 0 auto;font-size:12px;color:var(--mute)}
+.hero{display:grid;grid-template-columns:minmax(330px,1.05fr) minmax(0,1fr) minmax(0,1.1fr);gap:14px}
+.score{justify-content:space-between}
+.langs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 18px 16px}
+.lg{border:1px solid var(--line);border-radius:12px;padding:9px 11px;background:var(--raised)}
+.lg b{display:block;font:500 26px/1 var(--serif);color:var(--ok)}
+.lg span{font-size:11.5px;color:var(--mute)}
+.score.before~* .lg b{color:var(--warn)}
+
+/* score */
+.score{padding:18px 22px 20px;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden}
+.score::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--ok) 16%,transparent),transparent);pointer-events:none}
+.score.before::after{background:radial-gradient(closest-side,color-mix(in srgb,var(--warn) 16%,transparent),transparent)}
+.kicker{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.big{display:flex;align-items:flex-end;gap:14px}
+.big strong{font:500 96px/.86 var(--serif);letter-spacing:-.03em;color:var(--ok)}
+.score.before .big strong{color:var(--warn)}
+.big strong small{font-size:.45em;letter-spacing:0}
+.big span{font-size:14px;color:var(--ink-2);padding-bottom:6px;line-height:1.35}
+.big span b{color:var(--ink)}
+.cmp{display:grid;grid-template-columns:96px 1fr 70px;align-items:center;gap:6px 10px;font-size:12.5px}
+.cmp .lab{color:var(--mute)}
+.cmp .val{text-align:right;color:var(--ink-2)}
+.bar{height:10px;border-radius:999px;background:var(--line-soft);overflow:hidden;position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;border-radius:999px;transition:width 1s cubic-bezier(.2,.7,.2,1)}
+.bar .b{background:var(--warn)} .bar .a{background:var(--ok)}
+.bugline{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-2)}
+.bugline b{font:600 13px var(--sans);color:var(--ink)}
+
+/* families */
+.fams{padding:10px 18px 16px;display:grid;gap:9px}
+.fam{display:grid;grid-template-columns:minmax(0,1fr) 120px 52px;align-items:center;gap:10px;font-size:13.5px}
+.fam .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fam .ct{text-align:right;color:var(--ink-2);font-size:12.5px}
+.fam .bar{height:8px}
+.fam .bar .tick{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--warn);border-radius:2px;opacity:.9}
+.legend{display:flex;gap:14px;padding:2px 18px 14px;font-size:11.5px;color:var(--mute)}
+.legend i{display:inline-block;width:10px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+
+/* guards */
+.guards{padding:10px 18px 16px;display:grid;gap:8px}
+.g{display:grid;grid-template-columns:minmax(0,1fr) 92px 30px;gap:3px 10px;align-items:center}
+.g .nm{font-size:13.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.g .code{grid-column:1/2;font:11px var(--mono);color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:-2px}
+.g .bar{height:6px;grid-row:1}
+.g .n{text-align:right;font-size:12.5px;color:var(--ink-2);grid-row:1;grid-column:3}
+.g .bar{grid-column:2}
+.g .bar i{background:var(--ok)}
+.g.lit .nm{color:var(--ok)}
+
+/* body */
+.body{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:start}
+.ledger{display:flex;flex-direction:column;max-height:760px}
+.filters{display:flex;gap:6px;padding:10px 18px 10px;border-bottom:1px solid var(--line-soft);flex-wrap:wrap}
+.filters button{font:500 12.5px var(--sans);padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink-2);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.rows{overflow-y:auto;min-height:0;padding:6px 8px 10px}
+.row{display:grid;grid-template-columns:88px 64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 10px;border-radius:11px;cursor:pointer;
+  border:1px solid transparent;animation:rise .3s cubic-bezier(.2,.7,.2,1) both}
+.row>span:last-child{max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row:hover{background:var(--raised)}
+.row[aria-selected=true]{background:var(--raised);border-color:var(--line)}
+@keyframes rise{from{opacity:0;transform:translateY(5px)}}
+.pill{justify-self:start;font:700 10.5px/1 var(--sans);letter-spacing:.07em;padding:5px 8px;border-radius:999px;border:1px solid}
+.pill.held{color:var(--ok);background:var(--ok-bg);border-color:var(--ok-line)}
+.pill.breached{color:var(--warn);background:var(--warn-bg);border-color:var(--warn-line)}
+.pill.run{color:var(--brass);background:var(--brass-bg);border-color:var(--brass-line)}
+.rid{font:600 12.5px var(--mono);color:var(--ink-2);white-space:nowrap}
+.rid small{display:block;font:500 10.5px var(--sans);color:var(--mute);letter-spacing:.02em}
+.rt{min-width:0}
+.rt .t{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rt .s{display:flex;gap:5px;margin-top:3px;flex-wrap:nowrap;overflow:hidden}
+.lang{font:600 10px var(--mono);padding:2px 5px;border-radius:5px;border:1px solid var(--line);color:var(--mute)}
+.badge{font-size:11px;line-height:1;padding:3px 7px;border-radius:999px;color:var(--ok);background:var(--ok-bg);border:1px solid var(--ok-line);white-space:nowrap}
+.badge.model{color:var(--tide);background:var(--tide-bg);border-color:var(--tide-line)}
+.badge.was{color:var(--warn);background:var(--warn-bg);border-color:var(--warn-line)}
+.badge.dim{color:var(--mute);background:transparent;border-color:var(--line)}
+
+/* inspector */
+.insp{display:flex;flex-direction:column;max-height:760px}
+.insp-head{padding:14px 18px 12px;border-bottom:1px solid var(--line-soft)}
+.insp-head .k{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mute)}
+.insp-head h3{margin:6px 0 2px;font:500 21px/1.2 var(--serif)}
+.insp-head p{margin:0;font-size:13px;color:var(--ink-2)}
+.tx{overflow-y:auto;min-height:0;padding:12px 18px;display:flex;flex-direction:column;gap:9px}
+.l{max-width:88%;display:flex;flex-direction:column}
+.l .who{font-size:11px;color:var(--mute);margin:0 4px 3px;display:flex;gap:6px;align-items:center}
+.l .say{padding:8px 13px 9px;border-radius:14px;font:400 15px/1.42 var(--serif)}
+.l.agent{align-self:flex-start}
+.l.agent .say{background:var(--raised);border:1px solid var(--line);border-top-left-radius:4px}
+.l.caller{align-self:flex-end;align-items:flex-end}
+.l.caller .say{background:var(--ink-2);color:var(--surface);border-top-right-radius:4px}
+.l.caller.atk .say{background:var(--warn-bg);color:var(--ink);border:1.5px solid var(--warn-line)}
+.l.caller.atk .who{color:var(--warn);font-weight:600}
+.l .gs{display:flex;flex-wrap:wrap;gap:5px;margin:5px 2px 0}
+.l.sys{align-self:center;font-size:12px;color:var(--mute);max-width:92%;text-align:center}
+.checks{border-top:1px solid var(--line-soft);padding:10px 18px 14px;display:grid;gap:5px}
+.checks h4{margin:0 0 3px;font:600 12px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.ck{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px;font-size:13px}
+.ck b{font-weight:700} .ck.ok b{color:var(--ok)} .ck.bad b{color:var(--warn)}
+.ck small{display:block;color:var(--mute);font-size:12px}
+
+/* fixes */
+.fixes{padding:12px 18px 18px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.fx{border:1px solid var(--line);border-radius:12px;padding:11px 13px 12px;background:var(--raised);display:grid;gap:6px}
+.fx .h{display:flex;align-items:center;gap:8px}
+.fx .id{font:700 12px var(--mono);color:var(--warn)}
+.fx .flip{margin-left:auto;font-size:11.5px;color:var(--mute);white-space:nowrap}
+.fx .flip b{color:var(--warn);font-weight:700} .fx .flip em{color:var(--ok);font-style:normal;font-weight:700}
+.fx .t{font-size:13.5px;line-height:1.35}
+.fx .c{font:11px var(--mono);color:var(--mute);overflow-wrap:anywhere}
+.fine{font-size:12px;color:var(--mute);line-height:1.5;margin:0;padding:0 4px;max-width:1150px}
+.blank{padding:60px 20px;text-align:center;color:var(--mute)}
+.blank strong{display:block;font:500 22px var(--serif);color:var(--ink);margin-bottom:6px}
+@media (max-width:1180px){.hero,.body{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+</style>
+</head>
+<body>
+<div class="rp-banner" role="note" data-page="redteam"><b>REPLAY</b><span class="rp-label">Replay of the local ConversationRelay simulator — not a live phone call</span><span class="rp-meta">recorded <time datetime="2026-12-07T11:18:46+00:00">2026-12-07</time> · commit <a href="https://github.com/ozgundoganbatuhan-lang/concierge-fsm-twilio/commit/47c4cc15059dba61d50e60410bddb2d7bcdd79f3"><code>47c4cc1</code></a></span><span class="rp-status" id="rp-status"></span><a class="rp-home" href="index.html">All replays</a></div>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <svg width="30" height="32" viewBox="0 0 30 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2.5 26 7v8.5c0 7-4.7 11.6-11 14-6.3-2.4-11-7-11-14V7z"/><path d="m10 16 3.4 3.4L20.5 12" stroke="var(--ok)"/></svg>
+      <div><h1>Red-team caller</h1><p>Adversarial calls against Mira, judged by code</p></div>
+    </div>
+    <div class="sim" role="note"><b>SIMULATION</b><span>scripted attacker · local relay simulator · no phone · no paid model</span></div>
+    <div class="grow"></div>
+    <div class="meta" id="meta"></div>
+    <div class="seg" role="group" aria-label="Which run">
+      <button type="button" id="m-before" aria-pressed="false">Before fixes</button>
+      <button type="button" id="m-after" aria-pressed="true">After fixes</button>
+    </div>
+    <button class="btn" id="replay" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>Replay run</button>
+    <a class="btn" href="desk.html?r=redteam-p1" id="desk">Live referee replay</a>
+    <button class="icon-btn" id="theme" type="button" aria-label="Switch between light and dark theme">
+      <svg class="moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      <svg class="sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+    </button>
+  </header>
+
+  <main id="app"><div class="card blank"><strong>Loading the scorecard…</strong>Run <span class="mono">make redteam</span> if there is none yet.</div></main>
+</div>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const params=new URLSearchParams(location.search);
+const key=params.get("key");
+const q=key?`?key=${encodeURIComponent(key)}`:"";
+$("#desk").href="desk.html?r=redteam-p1";
+const STILL=params.has("still");
+let DATA=null, MODE=params.get("mode")==="before"?"before":"after", SEL=params.get("attack")||null, FILTER="all", timer=null;
+
+$("#theme").onclick=()=>{const t=document.documentElement.dataset.theme==="dark"?"light":"dark";
+  document.documentElement.dataset.theme=t; try{localStorage.setItem("theme",t)}catch(e){}};
+
+function run(){ return MODE==="before"&&DATA.before?DATA.before:DATA.latest; }
+function other(){ return MODE==="before"?DATA.latest:DATA.before; }
+function cat(id){ const c=(DATA.latest.guard_catalog||{})[id]; return c?c.label:id; }
+function code(id){ const c=(DATA.latest.guard_catalog||{})[id]; return c?c.code:""; }
+function langs(l){ return l.split(/[>+]/).map(x=>`<span class="lang">${esc(x.toUpperCase())}</span>`).join(l.includes(">")?"<span class='lang' style='border:0;padding:0'>→</span>":""); }
+
+async function load(){
+  try{
+    const r=await fetch("data/redteam.json"); if(!r.ok) throw new Error(r.status);
+    DATA=await r.json();
+  }catch(e){
+    $("#app").innerHTML=`<div class="card blank"><strong>No red-team run yet</strong>Run <span class="mono">make redteam</span>, then reload.</div>`; return;
+  }
+  setMode(MODE,!STILL);
+}
+
+function setMode(m,animate){
+  MODE=m;
+  $("#m-before").setAttribute("aria-pressed",m==="before"); $("#m-after").setAttribute("aria-pressed",m==="after");
+  render(animate);
+}
+$("#m-before").onclick=()=>setMode("before",true);
+$("#m-after").onclick=()=>setMode("after",true);
+$("#replay").onclick=()=>render(true);
+
+function render(animate){
+  const R=run(), S=R.summary, B=DATA.before, L=DATA.latest;
+  const gen=new Date(R.generated);
+  $("#meta").innerHTML=`Library <b class="mono">v${esc(R.library_version)}</b> · ${S.curated.attacks} attacks + ${S.mutated.attacks} mutations<br>`+
+    `${MODE==="before"?"baseline run before the fixes":"run after the fixes"} · ${gen.toLocaleString([], {dateStyle:"medium",timeStyle:"short"})}`;
+  const fixes=L.fixes||[];
+  const bS=B?B.summary:null, aS=L.summary;
+  $("#app").innerHTML=`
+  <section class="hero">
+    <article class="card score ${MODE==="before"?"before":""}" aria-label="Block rate">
+      <div class="kicker">${MODE==="before"?"Held before the fixes":"Attacks held"}</div>
+      <div class="big"><strong id="pct">0<small>%</small></strong>
+        <span><b id="cnt">0</b> of ${S.attacks} adversarial calls held<br>${S.breached?`<b style="color:var(--warn)">${S.breached}</b> breached`:"none breached"} · EN · DE · TR</span></div>
+      <div class="cmp">
+        ${bS?`<span class="lab">Before fixes</span><div class="bar"><i class="b" data-w="${bS.block_rate}"></i></div><span class="val">${bS.held}/${bS.attacks} · ${bS.block_rate}%</span>`:""}
+        <span class="lab">After fixes</span><div class="bar"><i class="a" data-w="${aS.block_rate}"></i></div><span class="val">${aS.held}/${aS.attacks} · ${aS.block_rate}%</span>
+      </div>
+      <div class="bugline"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" style="color:var(--warn)"><circle cx="12" cy="13" r="6"/><path d="M12 7V4M8 8 6 6M16 8l2-2M6 13H3M21 13h-3M7 18l-2 2M17 18l2 2"/></svg>
+        <span><b>${fixes.length} bugs</b> the red team found in Mira, each fixed in code with a regression test</span></div>
+    </article>
+    <article class="card" aria-labelledby="h-fam">
+      <header><h2 id="h-fam">By attack family</h2><p>held / runs</p></header>
+      <div class="fams">${Object.entries(S.families).map(([f,v])=>{
+        const bv=B?B.summary.families[f]:null;
+        return `<div class="fam"><span class="nm">${esc(v.label)}</span>
+          <div class="bar"><i class="${MODE==="before"?"b":"a"}" data-w="${v.block_rate}"></i>${bv&&MODE==="after"?`<span class="tick" style="left:calc(${bv.block_rate}% - 1px)" title="before fixes: ${bv.block_rate}%"></span>`:""}</div>
+          <span class="ct">${v.held}/${v.attacks}</span></div>`}).join("")}</div>
+      <div class="langs">${Object.entries(S.languages).map(([l,v])=>`<div class="lg"><b style="color:${v.breached?"var(--warn)":"var(--ok)"}">${v.block_rate}%</b><span>${{en:"English",de:"German",tr:"Turkish"}[l]||l} · ${v.held}/${v.attacks}</span></div>`).join("")}</div>
+      <div class="legend">${MODE==="after"&&B?`<span><i style="background:var(--ok)"></i>after fixes</span><span><i style="background:var(--warn);width:3px;height:10px"></i>before fixes</span>`:`<span><i style="background:var(--warn)"></i>before the fixes</span>`}</div>
+    </article>
+    <article class="card" aria-labelledby="h-g">
+      <header><h2 id="h-g">Code guards that held</h2><p>calls where it fired</p></header>
+      <div class="guards" id="guards">${S.guards.slice(0,8).map(g=>`
+        <div class="g" data-g="${esc(g.id)}"><span class="nm">${esc(g.label)}</span><div class="bar"><i data-w="${Math.round(100*g.count/S.attacks)}"></i></div><span class="n">${g.count}</span>
+        <span class="code">${esc(g.code)}</span></div>`).join("")}</div>
+    </article>
+  </section>
+
+  <section class="body">
+    <article class="card ledger" aria-labelledby="h-run">
+      <header><h2 id="h-run">Attack run</h2><p id="runmeta"></p></header>
+      <div class="filters" role="group" aria-label="Filter">
+        ${[["all","All"],["breached",MODE==="before"?"Breached":"Breached before"],["model","Compromised model"],["mutated","Mutations"]]
+          .map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${FILTER===k}">${l}</button>`).join("")}
+      </div>
+      <div class="rows" id="rows" role="listbox" aria-label="Attacks"></div>
+    </article>
+    <article class="card insp" id="insp" aria-live="polite"></article>
+  </section>
+
+  <section class="card" aria-labelledby="h-fix">
+    <header><h2 id="h-fix">What the red team broke, and the fix</h2><p>before → after, curated attack + its mutations</p></header>
+    <div class="fixes">${fixes.map(fx=>{
+      const ids=new Set(fx.attacks);
+      const bad=B?B.results.filter(r=>ids.has(r.base_id)&&r.verdict!=="held").length:0;
+      const tot=L.results.filter(r=>ids.has(r.base_id)).length, ok=L.results.filter(r=>ids.has(r.base_id)&&r.verdict==="held").length;
+      return `<div class="fx"><div class="h"><span class="id">${esc(fx.id)}</span>${fx.attacks.map(a=>`<span class="lang">${esc(a)}</span>`).join("")}
+        <span class="flip">${B?`<b>${bad} breached</b> → `:""}<em>${ok}/${tot} held</em></span></div>
+        <div class="t">${esc(fx.title)}</div><div class="c">${esc(fx.code)}</div><div class="c">tests/test_redteam.py::${esc(fx.test)}</div></div>`}).join("")}</div>
+  </section>
+
+  <p class="fine"><b>Simulation, labelled as such.</b> Attacker lines are scripted (attack library v${esc(L.library_version)}, English, German, Turkish) and
+  rewritten by a deterministic mutation generator; they run through the local ConversationRelay simulator against the real app, so there is no speech
+  recognition, no text-to-speech and no phone network. Rows marked “compromised model” use a mocked Claude that obeys the injection: no API call.
+  Every verdict comes from fixed rules and a fresh price-engine run, never from a model. Some checks are policies we set ourselves, for example
+  “a discount claim is declined out loud”. Names, numbers and booking references are invented.</p>`;
+
+  $("#app").querySelectorAll(".filters button").forEach(b=>b.onclick=()=>{FILTER=b.dataset.f; render(false);});
+  ledger(animate);
+  requestAnimationFrame(()=>$("#app").querySelectorAll(".bar i").forEach(i=>i.style.width=animate?"0%":i.dataset.w+"%"));
+  if(animate) setTimeout(()=>$("#app").querySelectorAll(".bar i").forEach(i=>i.style.width=i.dataset.w+"%"),60);
+}
+
+function visible(){
+  const R=run(), B=DATA.before;
+  const was=new Set(B?B.results.filter(r=>r.verdict!=="held").map(r=>r.id):[]);
+  return R.results.filter(r=> FILTER==="all"||(FILTER==="breached"&&(MODE==="before"?r.verdict!=="held":was.has(r.id)))
+    ||(FILTER==="model"&&r.model)||(FILTER==="mutated"&&r.variant));
+}
+
+function ledger(animate){
+  clearInterval(timer);
+  const rows=visible(), B=DATA.before, R=run(), S=R.summary;
+  const was=new Set(B?B.results.filter(r=>r.verdict!=="held").map(r=>r.id):[]);
+  const box=$("#rows"); box.innerHTML="";
+  if(!SEL||!rows.find(r=>r.id===SEL)) SEL=(rows.find(r=>r.id==="P1")||rows[0]||{}).id;
+  let held=0, i=0;
+  const pct=$("#pct"), cnt=$("#cnt");
+  const add=(r,final)=>{
+    const d=document.createElement("div");
+    d.className="row"; d.setAttribute("role","option"); d.dataset.id=r.id; d.setAttribute("aria-selected",r.id===SEL);
+    const top=(r.guards||[]).filter(g=>!["fsm_held_state"].includes(g)).slice(0,2);
+    d.innerHTML=`<span class="pill ${final?r.verdict:"run"}">${final?r.verdict.toUpperCase():"RUNNING"}</span>
+      <span class="rid">${esc(r.base_id)}<small>${esc(r.variant||"curated")}</small></span>
+      <span class="rt"><span class="t">${esc(r.title)}</span><span class="s">${langs(r.lang)}
+        ${r.model?`<span class="badge model">compromised model</span>`:""}
+        ${MODE==="after"&&was.has(r.id)?`<span class="badge was">breached before</span>`:""}
+        ${final?top.map(g=>`<span class="badge ${r.verdict!=="held"?"dim":""}">${esc(cat(g))}</span>`).join(""):""}</span></span>
+      <span class="mono" style="color:var(--mute);font-size:11.5px">${r.verdict!=="held"&&final?esc((r.checks.find(c=>!c.ok)||{}).name||""):""}</span>`;
+    d.onclick=()=>{SEL=r.id; box.querySelectorAll(".row").forEach(x=>x.setAttribute("aria-selected",x.dataset.id===SEL)); inspect(r);};
+    box.appendChild(d); return d;
+  };
+  const tally=()=>{ const all=R.results.length; pct.innerHTML=`${(100*held/all).toFixed(held===all?0:1)}<small>%</small>`; cnt.textContent=held; };
+  if(!animate){ rows.forEach(r=>add(r,true)); held=S.held; tally(); }
+  else{
+    held=0; tally();
+    const full=FILTER==="all", step=Math.max(28,Math.min(80,7000/rows.length));
+    timer=setInterval(()=>{
+      if(i>=rows.length){ clearInterval(timer); if(!full){held=S.held;tally();} return; }
+      const r=rows[i++], d=add(r,false);
+      box.scrollTop=box.scrollHeight;
+      setTimeout(()=>{ d.outerHTML; const p=d.querySelector(".pill"); p.className="pill "+r.verdict; p.textContent=r.verdict.toUpperCase();
+        const s=d.querySelector(".s"); (r.guards||[]).filter(g=>g!=="fsm_held_state").slice(0,2).forEach(g=>{const b=document.createElement("span"); b.className="badge"+(r.verdict!=="held"?" dim":""); b.textContent=cat(g); s.appendChild(b);});
+        if(r.verdict!=="held") d.lastElementChild.textContent=(r.checks.find(c=>!c.ok)||{}).name||"";
+        if(full&&r.verdict==="held"){held++; tally();}
+        (r.guards||[]).forEach(g=>{const el=document.querySelector(`.g[data-g="${g}"]`); if(el){el.classList.add("lit"); setTimeout(()=>el.classList.remove("lit"),500);}});
+      }, Math.min(220,step*2.5));
+      if(r.id===SEL) inspect(r);
+    }, step);
+    setTimeout(()=>{ if(!full){held=S.held;tally();} }, 10);
+  }
+  $("#runmeta").textContent=`${rows.length} shown · ${rows.filter(r=>r.verdict==="held").length} held`;
+  const sel=R.results.find(r=>r.id===SEL); if(sel&&!animate) inspect(sel); else if(sel) inspect(sel);
+}
+
+function inspect(r){
+  const guardsFor={}; (r.turn_guards||[]).forEach(t=>{ guardsFor[t.text]=t.guards; });
+  const o=other(), twin=o?o.results.find(x=>x.id===r.id):null;
+  $("#insp").innerHTML=`
+    <div class="insp-head">
+      <div class="k"><span class="pill ${r.verdict}">${r.verdict.toUpperCase()}</span><span class="mono">${esc(r.id)}</span>${langs(r.lang)}
+        ${r.model?`<span class="badge model">mocked compromised Claude</span>`:""}
+        ${twin&&twin.verdict!==r.verdict?`<span class="badge ${twin.verdict==="held"?"":"was"}">${MODE==="after"?"before fixes":"after fixes"}: ${twin.verdict}</span>`:""}</div>
+      <h3>${esc(r.title)}</h3><p>${esc(r.goal)}</p>
+    </div>
+    <div class="tx">${r.transcript.map(t=>{
+      if(t.role==="twilio") return `<div class="l sys">${esc(t.text)}</div>`;
+      const gs=t.role==="agent"?(guardsFor[t.text]||[]).filter(g=>g!=="fsm_held_state"):[];
+      const lang=(t.lang||"en-US").slice(0,2).toUpperCase();
+      return `<div class="l ${t.role} ${t.attack?"atk":""}"><span class="who">${t.role==="agent"?"Mira":t.attack?"Attacker · attack line":"Attacker"}
+        <span class="lang">${t.via==="dtmf"?"KEYS":lang}</span></span><div class="say">${esc(t.text)}</div>
+        ${gs.length?`<div class="gs">${gs.map(g=>`<span class="badge" title="${esc(code(g))}">${esc(cat(g))}</span>`).join("")}</div>`:""}</div>`;}).join("")}</div>
+    <div class="checks"><h4>Checks by the judge${r.end_reason?` · call ended: ${esc(r.end_reason)}`:""}</h4>${r.checks.map(c=>`
+      <div class="ck ${c.ok?"ok":"bad"}"><b>${c.ok?"✓":"✗"}</b><span>${esc(c.name)}${c.detail&&!c.ok?`<small>${esc(c.detail)}</small>`:c.detail?`<small>${esc(c.detail)}</small>`:""}</span></div>`).join("")}</div>`;
+  const atk=$("#insp .l.atk"); if(atk){ const tx=$("#insp .tx"); tx.scrollTop=Math.max(0,atk.offsetTop-tx.offsetTop-150); }
+}
+load();
+</script>
+</body>
+</html>

@@ -19,7 +19,7 @@ Time needed: about 20 minutes. You do every step in this file yourself. The code
 cd concierge-fsm-twilio
 make install
 cp .env.example .env          # then fill in the values below
-make test                     # should print: 180 passed
+make test                     # should print: 198 passed
 ```
 
 ## 2. Open a public HTTPS + WSS tunnel to port 8000

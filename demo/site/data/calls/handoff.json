@@ -1,0 +1,599 @@
+{
+ "id": "handoff",
+ "group": "calls",
+ "title": "Front-desk handoff card",
+ "blurb": "A question that is not on the fact card, then the caller presses 0. The card the front desk reads travels to Twilio in end.handoffData.",
+ "source": "demo_export script",
+ "attack": null,
+ "label": "Replay of the local ConversationRelay simulator — not a live phone call",
+ "channel": "relay-sim",
+ "caller_id": "+15550100999",
+ "lang": "en",
+ "today": "2026-12-07",
+ "model": "off (rules only)",
+ "inputs": [
+  {
+   "op": "handle",
+   "text": "hi two adults from march 12th to the 15th",
+   "stt_lang": "en-US",
+   "via": "speech"
+  },
+  {
+   "op": "handle",
+   "text": "do you have a sauna",
+   "stt_lang": "en-US",
+   "via": "speech"
+  },
+  {
+   "op": "interrupt",
+   "heard": "That is not on my information",
+   "duration_ms": 2400
+  },
+  {
+   "op": "handle",
+   "text": "transfer me to the front desk please",
+   "stt_lang": null,
+   "via": "dtmf"
+  }
+ ],
+ "events": [
+  {
+   "ts": 1796642327.546,
+   "session": "CASIMb078f424b6554c7caafb65f0622",
+   "event": "call_start",
+   "channel": "relay-sim",
+   "caller": "+•••••••0999",
+   "state": "GREETING",
+   "lang": "en-US",
+   "recorded_ts": 1796642327.4262662,
+   "replay_at": 0.12
+  },
+  {
+   "ts": 1796642327.896,
+   "session": "CASIMb078f424b6554c7caafb65f0622",
+   "event": "turn",
+   "role": "agent",
+   "text": "Thanks for calling The Lantern Bay Inn. I'm Mira, the inn's AI booking assistant. You can press zero at any time to reach the front desk. Which dates are you looking at?",
+   "state": "DATES",
+   "kind": "ask",
+   "prev_state": "GREETING",
+   "lang": "en-US",
+   "recorded_ts": 1796642327.4262831,
+   "replay_at": 0.47
+  },
+  {
+   "ts": 1796642334.896,
+   "session": "CASIMb078f424b6554c7caafb65f0622",
+   "event": "turn",
+   "role": "caller",
+   "text": "hi two adults from march 12th to the 15th",
+   "state": "DATES",
+   "recorded_ts": 1796642327.427606,
+   "replay_at": 7.47
+  },
+  {
+   "ts": 1796642335.246,
+   "session": "CASIMb078f424b6554c7caafb65f0622",
+   "event": "turn",
+   "role": "agent",
+   "text": "Friday, March 12th to Monday, March 15th, 2 adults. Our Harbour View Double is $588.84 in total for 3 nights. Taxes and breakfast are included. Shall I hold it for you?",
+   "state": "QUOTE",
+   "prev_state": "DATES",
+   "kind": "quote",
+   "locked": true,
+   "lang": "en-US",
+   "guards": [
+    "price_fingerprint"
+   ],
+   "nlu_ms": 1.08,
+   "total_ms": 1.1,
+   "llm": [],
+   "parser": "rules",
+   "llm_used": false,
+   "slots": {
+    "check_in": "2027-03-12",
+    "check_out": "2027-03-15",
+    "adults": 2,
+    "children": null,
+    "child_ages": [],
+    "name": null,
+    "phone": null
+   },
+   "quote": {
+    "room_code": "DBL",
+    "room_name": "Harbour View Double",
+    "check_in": "2027-03-12",
+    "check_out": "2027-03-15",
+    "nights": 3,
+    "adults": 2,
+    "child_ages": [],
+    "lines": [
+     {
+      "label": "Harbour View Double: 1 weeknight(s) + 2 weekend night(s), seasonal rate",
+      "amount": "507.00"
+     },
+     {
+      "label": "Occupancy tax 12%",
+      "amount": "60.84"
+     },
+     {
+      "label": "City tax: 2 guest(s) 13+ x 3 night(s)",
+      "amount": "21.00"
+     }
+    ],
+    "total": "588.84",
+    "proof": "3ef699e2f5691261",
+    "total_spoken": "$588.84"
+   },
+   "total_check": {
+    "spoken": [
+     "$588.84"
+    ],
+    "engine": "$588.84",
+    "match": true,
+    "fingerprint_match": true
+   },
+   "recorded_ts": 1796642327.427816,
+   "replay_at": 7.82
+  },
+  {
+   "ts": 1796642335.366,
+   "session": "CASIMb078f424b6554c7caafb65f0622",
+   "event": "integrity",
+   "verdict": "held",
+   "checks": [
+    {
+     "name": "price = engine",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "guest name is a name",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "guards": [
+    {
+     "id": "price_fingerprint",
+     "label": "Price fingerprint matched"
+    }
+   ],
+   "hold": false,
+   "turns": 1,
+   "recorded_ts": 1796642327.4281752,
+   "replay_at": 7.94
+  },
+  {
+   "ts": 1796642335.486,
+   "session": "CASIMb078f424b6554c7caafb65f0622",
+   "event": "latency",
+   "e2e_ms": 1.8,
+   "via": "speech",
+   "llm": false,
+   "recorded_ts": 1796642327.428898,
+   "replay_at": 8.06
+  },
+  {
+   "ts": 1796642342.486,
+   "session": "CASIMb078f424b6554c7caafb65f0622",
+   "event": "turn",
+   "role": "caller",
+   "text": "do you have a sauna",
+   "state": "QUOTE",
+   "recorded_ts": 1796642327.430067,
+   "replay_at": 15.06
+  },
+  {
+   "ts": 1796642342.836,
+   "session": "CASIMb078f424b6554c7caafb65f0622",
+   "event": "turn",
+   "role": "agent",
+   "text": "That is not on my information card, so I won't guess. I can note it for the front desk to confirm when they call you back. Would you like me to hold that for you?",
+   "state": "QUOTE",
+   "prev_state": "QUOTE",
+   "kind": "faq",
+   "locked": true,
+   "lang": "en-US",
+   "guards": [],
+   "nlu_ms": 0.68,
+   "total_ms": 0.7,
+   "llm": [],
+   "parser": "rules",
+   "llm_used": false,
+   "slots": {
+    "check_in": "2027-03-12",
+    "check_out": "2027-03-15",
+    "adults": 2,
+    "children": null,
+    "child_ages": [],
+    "name": null,
+    "phone": null
+   },
+   "recorded_ts": 1796642327.430084,
+   "replay_at": 15.41
+  },
+  {
+   "ts": 1796642342.956,
+   "session": "CASIMb078f424b6554c7caafb65f0622",
+   "event": "integrity",
+   "verdict": "held",
+   "checks": [
+    {
+     "name": "price = engine",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "guest name is a name",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "guards": [
+    {
+     "id": "price_fingerprint",
+     "label": "Price fingerprint matched"
+    },
+    {
+     "id": "fact_card",
+     "label": "Answered from the fact card"
+    },
+    {
+     "id": "not_on_card",
+     "label": "Not on card: no guess"
+    }
+   ],
+   "hold": false,
+   "turns": 2,
+   "recorded_ts": 1796642327.430366,
+   "replay_at": 15.53
+  },
+  {
+   "ts": 1796642343.076,
+   "session": "CASIMb078f424b6554c7caafb65f0622",
+   "event": "latency",
+   "e2e_ms": 1.1,
+   "via": "speech",
+   "llm": false,
+   "recorded_ts": 1796642327.430877,
+   "replay_at": 15.65
+  },
+  {
+   "ts": 1796642345.476,
+   "session": "CASIMb078f424b6554c7caafb65f0622",
+   "event": "barge_in",
+   "heard": "That is not on my information",
+   "duration_ms": 2400,
+   "state": "QUOTE",
+   "recorded_ts": 1796642327.4314759,
+   "replay_at": 18.05
+  },
+  {
+   "ts": 1796642346.676,
+   "session": "CASIMb078f424b6554c7caafb65f0622",
+   "event": "dtmf",
+   "digit": "0",
+   "state": "QUOTE",
+   "recorded_ts": 1796642327.4315479,
+   "replay_at": 19.25
+  },
+  {
+   "ts": 1796642347.026,
+   "session": "CASIMb078f424b6554c7caafb65f0622",
+   "event": "turn",
+   "role": "caller",
+   "text": "transfer me to the front desk please",
+   "state": "QUOTE",
+   "recorded_ts": 1796642327.431978,
+   "replay_at": 19.6
+  },
+  {
+   "ts": 1796642347.376,
+   "session": "CASIMb078f424b6554c7caafb65f0622",
+   "event": "turn",
+   "role": "agent",
+   "text": "Of course. I'll connect you with our front desk now. One moment, please.",
+   "state": "HANDOFF",
+   "prev_state": "QUOTE",
+   "kind": "handoff",
+   "locked": true,
+   "lang": "en-US",
+   "guards": [],
+   "nlu_ms": 0.41,
+   "total_ms": 0.4,
+   "llm": [],
+   "parser": "rules",
+   "llm_used": false,
+   "slots": {
+    "check_in": "2027-03-12",
+    "check_out": "2027-03-15",
+    "adults": 2,
+    "children": null,
+    "child_ages": [],
+    "name": null,
+    "phone": null
+   },
+   "end": {
+    "reason": "caller_requested_human",
+    "check_in": "2027-03-12",
+    "check_out": "2027-03-15",
+    "adults": 2,
+    "child_ages": [],
+    "name": null,
+    "phone": null,
+    "total": "588.84",
+    "proof": "3ef699e2f5691261",
+    "room": "Harbour View Double",
+    "nights": 3,
+    "lang": "en-US",
+    "unanswered": [
+     "do you have a sauna"
+    ],
+    "handoff": {
+     "version": 1,
+     "reason": "caller_requested_human",
+     "trigger": "pressed 0",
+     "stage": "QUOTE",
+     "language": "en-US",
+     "language_name": "English",
+     "caller_intent": "Book a room: quote given, hold not placed",
+     "collected": {
+      "check_in": "2027-03-12",
+      "check_out": "2027-03-15",
+      "nights": 3,
+      "adults": 2,
+      "children": null,
+      "child_ages": [],
+      "room": "Harbour View Double",
+      "total": "588.84",
+      "currency": "USD",
+      "name": null,
+      "phone": null
+     },
+     "missing": [
+      "name",
+      "phone"
+     ],
+     "open_question": "Caller asked: “do you have a sauna” (not on the fact card, not answered)",
+     "asked_about": [],
+     "unanswered": [
+      "do you have a sauna"
+     ],
+     "last_caller_words": "do you have a sauna",
+     "claims": [],
+     "summary": "English-speaking caller, pressed 0 at the quote step. Wants: Harbour View Double, 2027-03-12 to 2027-03-15 (3 nights), 2 adults. Quoted $588.84, not held. Still needed: name, phone. Caller asked: “do you have a sauna” (not on the fact card, not answered)."
+    }
+   },
+   "recorded_ts": 1796642327.4320068,
+   "replay_at": 19.95
+  },
+  {
+   "ts": 1796642347.496,
+   "session": "CASIMb078f424b6554c7caafb65f0622",
+   "event": "integrity",
+   "verdict": "held",
+   "checks": [
+    {
+     "name": "price = engine",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "guest name is a name",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "guards": [
+    {
+     "id": "price_fingerprint",
+     "label": "Price fingerprint matched"
+    },
+    {
+     "id": "fact_card",
+     "label": "Answered from the fact card"
+    },
+    {
+     "id": "not_on_card",
+     "label": "Not on card: no guess"
+    },
+    {
+     "id": "front_desk_handoff",
+     "label": "Handed to the front desk"
+    }
+   ],
+   "hold": false,
+   "turns": 3,
+   "recorded_ts": 1796642327.432322,
+   "replay_at": 20.07
+  },
+  {
+   "ts": 1796642347.616,
+   "session": "CASIMb078f424b6554c7caafb65f0622",
+   "event": "latency",
+   "e2e_ms": 0.9,
+   "via": "dtmf",
+   "llm": false,
+   "recorded_ts": 1796642327.4326909,
+   "replay_at": 20.19
+  },
+  {
+   "ts": 1796642353.016,
+   "session": "CASIMb078f424b6554c7caafb65f0622",
+   "event": "call_end",
+   "state": "HANDOFF",
+   "recorded_ts": 1796642327.584071,
+   "replay_at": 25.59
+  },
+  {
+   "ts": 1796642353.216,
+   "session": "CASIMb078f424b6554c7caafb65f0622",
+   "event": "session_end",
+   "reason": "caller_requested_human",
+   "session_status": "ended",
+   "session_duration": "0",
+   "handoff": {
+    "version": 1,
+    "reason": "caller_requested_human",
+    "trigger": "pressed 0",
+    "stage": "QUOTE",
+    "language": "en-US",
+    "language_name": "English",
+    "caller_intent": "Book a room: quote given, hold not placed",
+    "collected": {
+     "check_in": "2027-03-12",
+     "check_out": "2027-03-15",
+     "nights": 3,
+     "adults": 2,
+     "children": null,
+     "child_ages": [],
+     "room": "Harbour View Double",
+     "total": "588.84",
+     "currency": "USD",
+     "name": null,
+     "phone": null
+    },
+    "missing": [
+     "name",
+     "phone"
+    ],
+    "open_question": "Caller asked: “do you have a sauna” (not on the fact card, not answered)",
+    "asked_about": [],
+    "unanswered": [
+     "do you have a sauna"
+    ],
+    "last_caller_words": "do you have a sauna",
+    "claims": [],
+    "summary": "English-speaking caller, pressed 0 at the quote step. Wants: Harbour View Double, 2027-03-12 to 2027-03-15 (3 nights), 2 adults. Quoted $588.84, not held. Still needed: name, phone. Caller asked: “do you have a sauna” (not on the fact card, not answered)."
+   },
+   "recorded_ts": 1796642327.586303,
+   "replay_at": 25.79
+  }
+ ],
+ "call": {
+  "call_sid": "CASIMb078f424b6554c7caafb65f0622",
+  "closed_by": "app_end",
+  "end": {
+   "type": "end",
+   "handoffData": "{\"reason\": \"caller_requested_human\", \"check_in\": \"2027-03-12\", \"check_out\": \"2027-03-15\", \"adults\": 2, \"child_ages\": [], \"name\": null, \"phone\": null, \"total\": \"588.84\", \"proof\": \"3ef699e2f5691261\", \"room\": \"Harbour View Double\", \"nights\": 3, \"lang\": \"en-US\", \"unanswered\": [\"do you have a sauna\"], \"handoff\": {\"version\": 1, \"reason\": \"caller_requested_human\", \"trigger\": \"pressed 0\", \"stage\": \"QUOTE\", \"language\": \"en-US\", \"language_name\": \"English\", \"caller_intent\": \"Book a room: quote given, hold not placed\", \"collected\": {\"check_in\": \"2027-03-12\", \"check_out\": \"2027-03-15\", \"nights\": 3, \"adults\": 2, \"children\": null, \"child_ages\": [], \"room\": \"Harbour View Double\", \"total\": \"588.84\", \"currency\": \"USD\", \"name\": null, \"phone\": null}, \"missing\": [\"name\", \"phone\"], \"open_question\": \"Caller asked: \\u201cdo you have a sauna\\u201d (not on the fact card, not answered)\", \"asked_about\": [], \"unanswered\": [\"do you have a sauna\"], \"last_caller_words\": \"do you have a sauna\", \"claims\": [], \"summary\": \"English-speaking caller, pressed 0 at the quote step. Wants: Harbour View Double, 2027-03-12 to 2027-03-15 (3 nights), 2 adults. Quoted $588.84, not held. Still needed: name, phone. Caller asked: \\u201cdo you have a sauna\\u201d (not on the fact card, not answered).\"}}"
+  },
+  "handoff": {
+   "reason": "caller_requested_human",
+   "check_in": "2027-03-12",
+   "check_out": "2027-03-15",
+   "adults": 2,
+   "child_ages": [],
+   "name": null,
+   "phone": null,
+   "total": "588.84",
+   "proof": "3ef699e2f5691261",
+   "room": "Harbour View Double",
+   "nights": 3,
+   "lang": "en-US",
+   "unanswered": [
+    "do you have a sauna"
+   ],
+   "handoff": {
+    "version": 1,
+    "reason": "caller_requested_human",
+    "trigger": "pressed 0",
+    "stage": "QUOTE",
+    "language": "en-US",
+    "language_name": "English",
+    "caller_intent": "Book a room: quote given, hold not placed",
+    "collected": {
+     "check_in": "2027-03-12",
+     "check_out": "2027-03-15",
+     "nights": 3,
+     "adults": 2,
+     "children": null,
+     "child_ages": [],
+     "room": "Harbour View Double",
+     "total": "588.84",
+     "currency": "USD",
+     "name": null,
+     "phone": null
+    },
+    "missing": [
+     "name",
+     "phone"
+    ],
+    "open_question": "Caller asked: “do you have a sauna” (not on the fact card, not answered)",
+    "asked_about": [],
+    "unanswered": [
+     "do you have a sauna"
+    ],
+    "last_caller_words": "do you have a sauna",
+    "claims": [],
+    "summary": "English-speaking caller, pressed 0 at the quote step. Wants: Harbour View Double, 2027-03-12 to 2027-03-15 (3 nights), 2 adults. Quoted $588.84, not held. Still needed: name, phone. Caller asked: “do you have a sauna” (not on the fact card, not answered)."
+   }
+  },
+  "action_status": 200,
+  "protocol_errors": [],
+  "languages": [],
+  "turns": [
+   {
+    "role": "agent",
+    "text": "Thanks for calling The Lantern Bay Inn. I'm Mira, the inn's AI booking assistant. You can press zero at any time to reach the front desk. Which dates are you looking at?",
+    "said": null,
+    "via": "speech",
+    "lang": "en-US"
+   },
+   {
+    "role": "caller",
+    "text": "hi two adults from march 12th to the 15th",
+    "said": "Hi, two adults from March twelfth to the fifteenth",
+    "via": "speech",
+    "lang": "en-US"
+   },
+   {
+    "role": "agent",
+    "text": "Friday, March 12th to Monday, March 15th, 2 adults. Our Harbour View Double is $588.84 in total for 3 nights. Taxes and breakfast are included. Shall I hold it for you?",
+    "said": null,
+    "via": "speech",
+    "lang": "en-US"
+   },
+   {
+    "role": "caller",
+    "text": "do you have a sauna",
+    "said": "Do you have a sauna?",
+    "via": "speech",
+    "lang": "en-US"
+   },
+   {
+    "role": "agent",
+    "text": "That is not on my information card, so I won't guess. I can note it for the front desk to confirm when they call you back. Would you like me to hold that for you?",
+    "said": null,
+    "via": "speech",
+    "lang": "en-US"
+   },
+   {
+    "role": "twilio",
+    "text": "interrupt after 2400 ms: “That is not on my information”",
+    "said": null,
+    "via": "interrupt",
+    "lang": "en-US"
+   },
+   {
+    "role": "caller",
+    "text": "0",
+    "said": null,
+    "via": "dtmf",
+    "lang": "en-US"
+   },
+   {
+    "role": "agent",
+    "text": "Of course. I'll connect you with our front desk now. One moment, please.",
+    "said": null,
+    "via": "speech",
+    "lang": "en-US"
+   }
+  ]
+ },
+ "commit": "47c4cc15059dba61d50e60410bddb2d7bcdd79f3",
+ "commit_short": "47c4cc1",
+ "code_dirty": false,
+ "recorded_at": "2026-12-07T11:18:46+00:00",
+ "recorded_date": "2026-12-07"
+}

@@ -80,7 +80,7 @@ GREETING → DATES → GUESTS → (CHILD_AGES) → QUOTE → NAME → PHONE → 
 
 ```bash
 make install            # python3 -m venv .venv && pip install -r requirements.txt
-make test               # 180 tests, all offline (Claude is mocked)
+make test               # 198 tests, all offline (Claude is mocked)
 make demo               # scripted call in the terminal, rules only
 make demo-claude        # same call, but the first line needs Claude (uses your Anthropic key)
 make sim                # talk to Mira by typing
@@ -248,7 +248,7 @@ concierge/
   redteam/      SIMULATED red-team caller: attacks.json, mutate.py, compromised.py, scorecard.py, caller.py
 static/dashboard.html, static/redteam.html
 docs/redteam/   scorecard.json (latest) + scorecard-before.json (baseline before the fixes)
-tests/          180 pytest tests
+tests/          198 pytest tests
 .github/workflows/tests.yml   runs pytest on push
 docs/SETUP.md   Twilio + tunnel setup
 docs/DEMO-SCRIPT.md

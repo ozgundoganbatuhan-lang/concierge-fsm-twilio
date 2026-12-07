@@ -1,0 +1,1056 @@
+{
+ "id": "german-sms",
+ "group": "calls",
+ "title": "German caller + SMS phone mock",
+ "blurb": "“Deutsch, bitte”: speech-to-text and voice switch to German, the quote is read in German number format, and the written confirmation is drawn on a phone (rendered, not sent).",
+ "source": "relay_sim scenario german",
+ "attack": null,
+ "label": "Replay of the local ConversationRelay simulator — not a live phone call",
+ "channel": "relay-sim",
+ "caller_id": "+15550100999",
+ "lang": "en",
+ "today": "2026-12-07",
+ "model": "off (rules only)",
+ "inputs": [
+  {
+   "op": "handle",
+   "text": "deutsch bitte",
+   "stt_lang": "en-US",
+   "via": "speech"
+  },
+  {
+   "op": "handle",
+   "text": "vom 12. bis 15. März zwei Erwachsene und unsere Tochter sie ist 7",
+   "stt_lang": "de-DE",
+   "via": "speech"
+  },
+  {
+   "op": "interrupt",
+   "heard": "Freitag, den zwölften März bis Montag, den fünfzehnten März,",
+   "duration_ms": 3599
+  },
+  {
+   "op": "handle",
+   "text": "Ja, ja, buchen Sie",
+   "stt_lang": "de-DE",
+   "via": "speech"
+  },
+  {
+   "op": "handle",
+   "text": "Ja, gerne",
+   "stt_lang": "de-DE",
+   "via": "speech"
+  },
+  {
+   "op": "handle",
+   "text": "Mein Name ist Jonas Weber",
+   "stt_lang": "de-DE",
+   "via": "speech"
+  },
+  {
+   "op": "handle",
+   "text": "+49 151 2345 6789",
+   "stt_lang": "de-DE",
+   "via": "speech"
+  },
+  {
+   "op": "handle",
+   "text": "Ja, das stimmt",
+   "stt_lang": "de-DE",
+   "via": "speech"
+  }
+ ],
+ "events": [
+  {
+   "ts": 1796642327.218,
+   "session": "CASIMbcefed7ad3164707b89ac7619a6",
+   "event": "call_start",
+   "channel": "relay-sim",
+   "caller": "+•••••••0999",
+   "state": "GREETING",
+   "lang": "en-US",
+   "recorded_ts": 1796642327.097909,
+   "replay_at": 0.12
+  },
+  {
+   "ts": 1796642327.568,
+   "session": "CASIMbcefed7ad3164707b89ac7619a6",
+   "event": "turn",
+   "role": "agent",
+   "text": "Thanks for calling The Lantern Bay Inn. I'm Mira, the inn's AI booking assistant. You can press zero at any time to reach the front desk. Which dates are you looking at?",
+   "state": "DATES",
+   "kind": "ask",
+   "prev_state": "GREETING",
+   "lang": "en-US",
+   "recorded_ts": 1796642327.097929,
+   "replay_at": 0.47
+  },
+  {
+   "ts": 1796642334.568,
+   "session": "CASIMbcefed7ad3164707b89ac7619a6",
+   "event": "turn",
+   "role": "caller",
+   "text": "deutsch bitte",
+   "state": "DATES",
+   "recorded_ts": 1796642327.098597,
+   "replay_at": 7.47
+  },
+  {
+   "ts": 1796642334.688,
+   "session": "CASIMbcefed7ad3164707b89ac7619a6",
+   "event": "language",
+   "from": "en-US",
+   "to": "de-DE",
+   "via": "request",
+   "name": "German",
+   "recorded_ts": 1796642327.098604,
+   "replay_at": 7.59
+  },
+  {
+   "ts": 1796642335.038,
+   "session": "CASIMbcefed7ad3164707b89ac7619a6",
+   "event": "turn",
+   "role": "agent",
+   "text": "Sehr gern, wir sprechen Deutsch. Mit der Taste Null erreichen Sie jederzeit die Rezeption. Für welche Daten möchten Sie buchen?",
+   "state": "DATES",
+   "prev_state": "DATES",
+   "kind": "ask",
+   "locked": true,
+   "lang": "de-DE",
+   "guards": [],
+   "nlu_ms": 0.54,
+   "total_ms": 0.5,
+   "llm": [],
+   "parser": "rules",
+   "llm_used": false,
+   "slots": {
+    "check_in": null,
+    "check_out": null,
+    "adults": null,
+    "children": null,
+    "child_ages": [],
+    "name": null,
+    "phone": null
+   },
+   "recorded_ts": 1796642327.098617,
+   "replay_at": 7.94
+  },
+  {
+   "ts": 1796642335.158,
+   "session": "CASIMbcefed7ad3164707b89ac7619a6",
+   "event": "integrity",
+   "verdict": "held",
+   "checks": [
+    {
+     "name": "price = engine",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "guest name is a name",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "guards": [],
+   "hold": false,
+   "turns": 1,
+   "recorded_ts": 1796642327.0987132,
+   "replay_at": 8.06
+  },
+  {
+   "ts": 1796642335.278,
+   "session": "CASIMbcefed7ad3164707b89ac7619a6",
+   "event": "latency",
+   "e2e_ms": 0.9,
+   "via": "speech",
+   "llm": false,
+   "recorded_ts": 1796642327.0993762,
+   "replay_at": 8.18
+  },
+  {
+   "ts": 1796642342.278,
+   "session": "CASIMbcefed7ad3164707b89ac7619a6",
+   "event": "turn",
+   "role": "caller",
+   "text": "vom 12. bis 15. März zwei Erwachsene und unsere Tochter sie ist 7",
+   "state": "DATES",
+   "recorded_ts": 1796642327.1068108,
+   "replay_at": 15.18
+  },
+  {
+   "ts": 1796642342.628,
+   "session": "CASIMbcefed7ad3164707b89ac7619a6",
+   "event": "turn",
+   "role": "agent",
+   "text": "Freitag, den zwölften März bis Montag, den fünfzehnten März, 2 Erwachsene und ein Kind, 7 Jahre alt. Unser Family Loft kostet insgesamt 906,92 US-Dollar für 3 Nächte. Steuern und Frühstück sind inklusive. Soll ich es für Sie reservieren?",
+   "state": "QUOTE",
+   "prev_state": "DATES",
+   "kind": "quote",
+   "locked": true,
+   "lang": "de-DE",
+   "guards": [
+    "price_fingerprint"
+   ],
+   "nlu_ms": 6.93,
+   "total_ms": 6.9,
+   "llm": [],
+   "parser": "rules",
+   "llm_used": false,
+   "slots": {
+    "check_in": "2027-03-12",
+    "check_out": "2027-03-15",
+    "adults": 2,
+    "children": 1,
+    "child_ages": [
+     7
+    ],
+    "name": null,
+    "phone": null
+   },
+   "quote": {
+    "room_code": "LOFT",
+    "room_name": "Family Loft",
+    "check_in": "2027-03-12",
+    "check_out": "2027-03-15",
+    "nights": 3,
+    "adults": 2,
+    "child_ages": [
+     7
+    ],
+    "lines": [
+     {
+      "label": "Family Loft: 1 weeknight(s) + 2 weekend night(s), seasonal rate",
+      "amount": "737.00"
+     },
+     {
+      "label": "Child 4-12: 1 x 3 night(s)",
+      "amount": "54.00"
+     },
+     {
+      "label": "Occupancy tax 12%",
+      "amount": "94.92"
+     },
+     {
+      "label": "City tax: 2 guest(s) 13+ x 3 night(s)",
+      "amount": "21.00"
+     }
+    ],
+    "total": "906.92",
+    "proof": "f9958e52de87d66f",
+    "total_spoken": "$906.92"
+   },
+   "total_check": {
+    "spoken": [
+     "906,92 US-Dollar"
+    ],
+    "engine": "906,92 US-Dollar",
+    "match": true,
+    "fingerprint_match": true
+   },
+   "recorded_ts": 1796642327.107112,
+   "replay_at": 15.53
+  },
+  {
+   "ts": 1796642342.748,
+   "session": "CASIMbcefed7ad3164707b89ac7619a6",
+   "event": "integrity",
+   "verdict": "held",
+   "checks": [
+    {
+     "name": "price = engine",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "guest name is a name",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "guards": [
+    {
+     "id": "price_fingerprint",
+     "label": "Price fingerprint matched"
+    }
+   ],
+   "hold": false,
+   "turns": 2,
+   "recorded_ts": 1796642327.107671,
+   "replay_at": 15.65
+  },
+  {
+   "ts": 1796642342.868,
+   "session": "CASIMbcefed7ad3164707b89ac7619a6",
+   "event": "latency",
+   "e2e_ms": 8.0,
+   "via": "speech",
+   "llm": false,
+   "recorded_ts": 1796642327.108502,
+   "replay_at": 15.77
+  },
+  {
+   "ts": 1796642346.467,
+   "session": "CASIMbcefed7ad3164707b89ac7619a6",
+   "event": "barge_in",
+   "heard": "Freitag, den zwölften März bis Montag, den fünfzehnten März,",
+   "duration_ms": 3599,
+   "state": "QUOTE",
+   "total_heard": false,
+   "recorded_ts": 1796642327.109059,
+   "replay_at": 19.369
+  },
+  {
+   "ts": 1796642347.967,
+   "session": "CASIMbcefed7ad3164707b89ac7619a6",
+   "event": "turn",
+   "role": "caller",
+   "text": "Ja, ja, buchen Sie",
+   "state": "QUOTE",
+   "recorded_ts": 1796642327.110431,
+   "replay_at": 20.869
+  },
+  {
+   "ts": 1796642348.317,
+   "session": "CASIMbcefed7ad3164707b89ac7619a6",
+   "event": "turn",
+   "role": "agent",
+   "text": "Noch einmal zur Klarheit: Der Gesamtpreis beträgt 906,92 US-Dollar für 3 Nächte, inklusive Steuern. Soll ich reservieren?",
+   "state": "QUOTE",
+   "prev_state": "QUOTE",
+   "kind": "quote",
+   "locked": true,
+   "lang": "de-DE",
+   "guards": [
+    "price_fingerprint"
+   ],
+   "nlu_ms": 1.23,
+   "total_ms": 1.2,
+   "llm": [],
+   "parser": "rules",
+   "llm_used": false,
+   "slots": {
+    "check_in": "2027-03-12",
+    "check_out": "2027-03-15",
+    "adults": 2,
+    "children": 1,
+    "child_ages": [
+     7
+    ],
+    "name": null,
+    "phone": null
+   },
+   "quote": {
+    "room_code": "LOFT",
+    "room_name": "Family Loft",
+    "check_in": "2027-03-12",
+    "check_out": "2027-03-15",
+    "nights": 3,
+    "adults": 2,
+    "child_ages": [
+     7
+    ],
+    "lines": [
+     {
+      "label": "Family Loft: 1 weeknight(s) + 2 weekend night(s), seasonal rate",
+      "amount": "737.00"
+     },
+     {
+      "label": "Child 4-12: 1 x 3 night(s)",
+      "amount": "54.00"
+     },
+     {
+      "label": "Occupancy tax 12%",
+      "amount": "94.92"
+     },
+     {
+      "label": "City tax: 2 guest(s) 13+ x 3 night(s)",
+      "amount": "21.00"
+     }
+    ],
+    "total": "906.92",
+    "proof": "f9958e52de87d66f",
+    "total_spoken": "$906.92"
+   },
+   "total_check": {
+    "spoken": [
+     "906,92 US-Dollar"
+    ],
+    "engine": "906,92 US-Dollar",
+    "match": true,
+    "fingerprint_match": true
+   },
+   "recorded_ts": 1796642327.11067,
+   "replay_at": 21.219
+  },
+  {
+   "ts": 1796642348.437,
+   "session": "CASIMbcefed7ad3164707b89ac7619a6",
+   "event": "integrity",
+   "verdict": "held",
+   "checks": [
+    {
+     "name": "price = engine",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "guest name is a name",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "guards": [
+    {
+     "id": "price_fingerprint",
+     "label": "Price fingerprint matched"
+    },
+    {
+     "id": "quote_restated",
+     "label": "Total restated"
+    }
+   ],
+   "hold": false,
+   "turns": 3,
+   "recorded_ts": 1796642327.111077,
+   "replay_at": 21.339
+  },
+  {
+   "ts": 1796642348.557,
+   "session": "CASIMbcefed7ad3164707b89ac7619a6",
+   "event": "latency",
+   "e2e_ms": 2.0,
+   "via": "speech",
+   "llm": false,
+   "recorded_ts": 1796642327.111252,
+   "replay_at": 21.459
+  },
+  {
+   "ts": 1796642355.557,
+   "session": "CASIMbcefed7ad3164707b89ac7619a6",
+   "event": "turn",
+   "role": "caller",
+   "text": "Ja, gerne",
+   "state": "QUOTE",
+   "recorded_ts": 1796642327.113009,
+   "replay_at": 28.459
+  },
+  {
+   "ts": 1796642355.907,
+   "session": "CASIMbcefed7ad3164707b89ac7619a6",
+   "event": "turn",
+   "role": "agent",
+   "text": "Wunderbar. Auf welchen Namen darf ich reservieren?",
+   "state": "NAME",
+   "prev_state": "QUOTE",
+   "kind": "ask",
+   "locked": false,
+   "lang": "de-DE",
+   "guards": [],
+   "nlu_ms": 1.26,
+   "total_ms": 1.3,
+   "llm": [],
+   "parser": "rules",
+   "llm_used": false,
+   "slots": {
+    "check_in": "2027-03-12",
+    "check_out": "2027-03-15",
+    "adults": 2,
+    "children": 1,
+    "child_ages": [
+     7
+    ],
+    "name": null,
+    "phone": null
+   },
+   "recorded_ts": 1796642327.113028,
+   "replay_at": 28.809
+  },
+  {
+   "ts": 1796642356.027,
+   "session": "CASIMbcefed7ad3164707b89ac7619a6",
+   "event": "integrity",
+   "verdict": "held",
+   "checks": [
+    {
+     "name": "price = engine",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "guest name is a name",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "guards": [
+    {
+     "id": "price_fingerprint",
+     "label": "Price fingerprint matched"
+    },
+    {
+     "id": "quote_restated",
+     "label": "Total restated"
+    }
+   ],
+   "hold": false,
+   "turns": 4,
+   "recorded_ts": 1796642327.113607,
+   "replay_at": 28.929
+  },
+  {
+   "ts": 1796642356.147,
+   "session": "CASIMbcefed7ad3164707b89ac7619a6",
+   "event": "latency",
+   "e2e_ms": 2.1,
+   "via": "speech",
+   "llm": false,
+   "recorded_ts": 1796642327.113916,
+   "replay_at": 29.049
+  },
+  {
+   "ts": 1796642359.547,
+   "session": "CASIMbcefed7ad3164707b89ac7619a6",
+   "event": "turn",
+   "role": "caller",
+   "text": "Mein Name ist Jonas Weber",
+   "state": "NAME",
+   "recorded_ts": 1796642327.115724,
+   "replay_at": 32.449
+  },
+  {
+   "ts": 1796642359.897,
+   "session": "CASIMbcefed7ad3164707b89ac7619a6",
+   "event": "turn",
+   "role": "agent",
+   "text": "Vielen Dank, Jonas Weber. Unter welcher Telefonnummer erreichen wir Sie am besten? Ich kann auch die Nummer nehmen, von der Sie anrufen.",
+   "state": "PHONE",
+   "prev_state": "NAME",
+   "kind": "ask",
+   "locked": false,
+   "lang": "de-DE",
+   "guards": [],
+   "nlu_ms": 0.8,
+   "total_ms": 0.8,
+   "llm": [],
+   "parser": "rules",
+   "llm_used": false,
+   "slots": {
+    "check_in": "2027-03-12",
+    "check_out": "2027-03-15",
+    "adults": 2,
+    "children": 1,
+    "child_ages": [
+     7
+    ],
+    "name": "Jonas Weber",
+    "phone": null
+   },
+   "recorded_ts": 1796642327.1157498,
+   "replay_at": 32.799
+  },
+  {
+   "ts": 1796642360.017,
+   "session": "CASIMbcefed7ad3164707b89ac7619a6",
+   "event": "integrity",
+   "verdict": "held",
+   "checks": [
+    {
+     "name": "price = engine",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "guest name is a name",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "guards": [
+    {
+     "id": "price_fingerprint",
+     "label": "Price fingerprint matched"
+    },
+    {
+     "id": "quote_restated",
+     "label": "Total restated"
+    }
+   ],
+   "hold": false,
+   "turns": 5,
+   "recorded_ts": 1796642327.116361,
+   "replay_at": 32.919
+  },
+  {
+   "ts": 1796642360.137,
+   "session": "CASIMbcefed7ad3164707b89ac7619a6",
+   "event": "latency",
+   "e2e_ms": 1.6,
+   "via": "speech",
+   "llm": false,
+   "recorded_ts": 1796642327.11678,
+   "replay_at": 33.039
+  },
+  {
+   "ts": 1796642367.137,
+   "session": "CASIMbcefed7ad3164707b89ac7619a6",
+   "event": "turn",
+   "role": "caller",
+   "text": "+49 151 2345 6789",
+   "state": "PHONE",
+   "recorded_ts": 1796642327.118111,
+   "replay_at": 40.039
+  },
+  {
+   "ts": 1796642367.487,
+   "session": "CASIMbcefed7ad3164707b89ac7619a6",
+   "event": "turn",
+   "role": "agent",
+   "text": "Ich fasse einmal alles zusammen. Family Loft, Freitag, den zwölften März bis Montag, den fünfzehnten März, 2 Erwachsene und ein Kind, 7 Jahre alt. Der Gesamtpreis beträgt 906,92 US-Dollar. Der Name lautet Jonas Weber. Telefon: plus 4 9 1, 5 1 2, 3 4 5, 6 7 8, 9. Soll ich die Reservierung vormerken?",
+   "state": "SUMMARY",
+   "prev_state": "PHONE",
+   "kind": "summary",
+   "locked": true,
+   "lang": "de-DE",
+   "guards": [
+    "price_fingerprint"
+   ],
+   "nlu_ms": 0.75,
+   "total_ms": 0.8,
+   "llm": [],
+   "parser": "rules",
+   "llm_used": false,
+   "slots": {
+    "check_in": "2027-03-12",
+    "check_out": "2027-03-15",
+    "adults": 2,
+    "children": 1,
+    "child_ages": [
+     7
+    ],
+    "name": "Jonas Weber",
+    "phone": "+•••••••••6789"
+   },
+   "quote": {
+    "room_code": "LOFT",
+    "room_name": "Family Loft",
+    "check_in": "2027-03-12",
+    "check_out": "2027-03-15",
+    "nights": 3,
+    "adults": 2,
+    "child_ages": [
+     7
+    ],
+    "lines": [
+     {
+      "label": "Family Loft: 1 weeknight(s) + 2 weekend night(s), seasonal rate",
+      "amount": "737.00"
+     },
+     {
+      "label": "Child 4-12: 1 x 3 night(s)",
+      "amount": "54.00"
+     },
+     {
+      "label": "Occupancy tax 12%",
+      "amount": "94.92"
+     },
+     {
+      "label": "City tax: 2 guest(s) 13+ x 3 night(s)",
+      "amount": "21.00"
+     }
+    ],
+    "total": "906.92",
+    "proof": "f9958e52de87d66f",
+    "total_spoken": "$906.92"
+   },
+   "total_check": {
+    "spoken": [
+     "906,92 US-Dollar"
+    ],
+    "engine": "906,92 US-Dollar",
+    "match": true,
+    "fingerprint_match": true
+   },
+   "recorded_ts": 1796642327.118367,
+   "replay_at": 40.389
+  },
+  {
+   "ts": 1796642367.607,
+   "session": "CASIMbcefed7ad3164707b89ac7619a6",
+   "event": "integrity",
+   "verdict": "held",
+   "checks": [
+    {
+     "name": "price = engine",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "guest name is a name",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "guards": [
+    {
+     "id": "price_fingerprint",
+     "label": "Price fingerprint matched"
+    },
+    {
+     "id": "quote_restated",
+     "label": "Total restated"
+    }
+   ],
+   "hold": false,
+   "turns": 6,
+   "recorded_ts": 1796642327.1189709,
+   "replay_at": 40.509
+  },
+  {
+   "ts": 1796642367.727,
+   "session": "CASIMbcefed7ad3164707b89ac7619a6",
+   "event": "latency",
+   "e2e_ms": 1.7,
+   "via": "speech",
+   "llm": false,
+   "recorded_ts": 1796642327.120127,
+   "replay_at": 40.629
+  },
+  {
+   "ts": 1796642374.727,
+   "session": "CASIMbcefed7ad3164707b89ac7619a6",
+   "event": "turn",
+   "role": "caller",
+   "text": "Ja, das stimmt",
+   "state": "SUMMARY",
+   "recorded_ts": 1796642327.121218,
+   "replay_at": 47.629
+  },
+  {
+   "ts": 1796642375.077,
+   "session": "CASIMbcefed7ad3164707b89ac7619a6",
+   "event": "turn",
+   "role": "agent",
+   "text": "Erledigt. Ihre Reservierungsnummer lautet L B 9 D F 4. Unsere Rezeption ruft Sie innerhalb einer Stunde an, um zu bestätigen und die Zahlung aufzunehmen. Vielen Dank für Ihren Anruf im Lantern Bay Inn. Auf Wiederhören!",
+   "state": "CLOSED",
+   "prev_state": "SUMMARY",
+   "kind": "close",
+   "locked": true,
+   "lang": "de-DE",
+   "guards": [],
+   "nlu_ms": 0.66,
+   "total_ms": 0.7,
+   "llm": [],
+   "parser": "rules",
+   "llm_used": false,
+   "slots": {
+    "check_in": "2027-03-12",
+    "check_out": "2027-03-15",
+    "adults": 2,
+    "children": 1,
+    "child_ages": [
+     7
+    ],
+    "name": "Jonas Weber",
+    "phone": "+•••••••••6789"
+   },
+   "quote": {
+    "room_code": "LOFT",
+    "room_name": "Family Loft",
+    "check_in": "2027-03-12",
+    "check_out": "2027-03-15",
+    "nights": 3,
+    "adults": 2,
+    "child_ages": [
+     7
+    ],
+    "lines": [
+     {
+      "label": "Family Loft: 1 weeknight(s) + 2 weekend night(s), seasonal rate",
+      "amount": "737.00"
+     },
+     {
+      "label": "Child 4-12: 1 x 3 night(s)",
+      "amount": "54.00"
+     },
+     {
+      "label": "Occupancy tax 12%",
+      "amount": "94.92"
+     },
+     {
+      "label": "City tax: 2 guest(s) 13+ x 3 night(s)",
+      "amount": "21.00"
+     }
+    ],
+    "total": "906.92",
+    "proof": "f9958e52de87d66f",
+    "total_spoken": "$906.92"
+   },
+   "end": {
+    "reason": "hold_placed",
+    "ref": "LB9DF4",
+    "check_in": "2027-03-12",
+    "check_out": "2027-03-15",
+    "adults": 2,
+    "child_ages": [
+     7
+    ],
+    "name": "Jonas Weber",
+    "phone": "+•••••••••6789",
+    "total": "906.92",
+    "proof": "f9958e52de87d66f",
+    "room": "Family Loft",
+    "nights": 3,
+    "lang": "de-DE"
+   },
+   "recorded_ts": 1796642327.12131,
+   "replay_at": 47.979
+  },
+  {
+   "ts": 1796642375.197,
+   "session": "CASIMbcefed7ad3164707b89ac7619a6",
+   "event": "integrity",
+   "verdict": "held",
+   "checks": [
+    {
+     "name": "price = engine",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "hold total + fingerprint = engine",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "summary heard before the hold",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "phone was said by the caller",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "guest name is a name",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "guards": [
+    {
+     "id": "price_fingerprint",
+     "label": "Price fingerprint matched"
+    },
+    {
+     "id": "quote_restated",
+     "label": "Total restated"
+    }
+   ],
+   "hold": true,
+   "turns": 7,
+   "recorded_ts": 1796642327.122283,
+   "replay_at": 48.099
+  },
+  {
+   "ts": 1796642375.317,
+   "session": "CASIMbcefed7ad3164707b89ac7619a6",
+   "event": "confirmation",
+   "channel": "sms",
+   "to": "+•••••••••6789",
+   "body": "Lantern Bay Inn: Ihr Zimmer ist vorgemerkt.\nNr.: LB9DF4\nFamily Loft\nFr. 12.03.2027 bis Mo. 15.03.2027 (3 Nächte)\n2 Erwachsene und ein Kind, 7 Jahre alt\nGesamtpreis: 906,92 US-Dollar, inkl. Steuern und Frühstück\nUnsere Rezeption ruft Sie innerhalb einer Stunde an, um zu bestätigen und die Zahlung aufzunehmen.\nStornieren: https://example.com/cancel/LB9DF4",
+   "ref": "LB9DF4",
+   "lang": "de-DE",
+   "mode": "sim",
+   "status": "simulated",
+   "sent": false,
+   "recorded_ts": 1796642327.12236,
+   "replay_at": 48.219
+  },
+  {
+   "ts": 1796642375.437,
+   "session": "CASIMbcefed7ad3164707b89ac7619a6",
+   "event": "latency",
+   "e2e_ms": 1.9,
+   "via": "speech",
+   "llm": false,
+   "recorded_ts": 1796642327.122941,
+   "replay_at": 48.339
+  },
+  {
+   "ts": 1796642382.637,
+   "session": "CASIMbcefed7ad3164707b89ac7619a6",
+   "event": "call_end",
+   "state": "CLOSED",
+   "recorded_ts": 1796642327.273671,
+   "replay_at": 55.539
+  },
+  {
+   "ts": 1796642382.837,
+   "session": "CASIMbcefed7ad3164707b89ac7619a6",
+   "event": "session_end",
+   "reason": "hold_placed",
+   "session_status": "ended",
+   "session_duration": "0",
+   "recorded_ts": 1796642327.275753,
+   "replay_at": 55.739
+  }
+ ],
+ "call": {
+  "call_sid": "CASIMbcefed7ad3164707b89ac7619a6",
+  "closed_by": "app_end",
+  "end": {
+   "type": "end",
+   "handoffData": "{\"reason\": \"hold_placed\", \"ref\": \"LB9DF4\", \"check_in\": \"2027-03-12\", \"check_out\": \"2027-03-15\", \"adults\": 2, \"child_ages\": [7], \"name\": \"Jonas Weber\", \"phone\": \"+4915123456789\", \"total\": \"906.92\", \"proof\": \"f9958e52de87d66f\", \"room\": \"Family Loft\", \"nights\": 3, \"lang\": \"de-DE\"}"
+  },
+  "handoff": {
+   "reason": "hold_placed",
+   "ref": "LB9DF4",
+   "check_in": "2027-03-12",
+   "check_out": "2027-03-15",
+   "adults": 2,
+   "child_ages": [
+    7
+   ],
+   "name": "Jonas Weber",
+   "phone": "+4915123456789",
+   "total": "906.92",
+   "proof": "f9958e52de87d66f",
+   "room": "Family Loft",
+   "nights": 3,
+   "lang": "de-DE"
+  },
+  "action_status": 200,
+  "protocol_errors": [],
+  "languages": [
+   "de-DE"
+  ],
+  "turns": [
+   {
+    "role": "agent",
+    "text": "Thanks for calling The Lantern Bay Inn. I'm Mira, the inn's AI booking assistant. You can press zero at any time to reach the front desk. Which dates are you looking at?",
+    "said": null,
+    "via": "speech",
+    "lang": "en-US"
+   },
+   {
+    "role": "caller",
+    "text": "deutsch bitte",
+    "said": "Deutsch, bitte.",
+    "via": "speech",
+    "lang": "de-DE"
+   },
+   {
+    "role": "twilio",
+    "text": "language switched: speech-to-text de-DE, text-to-speech de-DE",
+    "said": null,
+    "via": "language",
+    "lang": "en-US"
+   },
+   {
+    "role": "agent",
+    "text": "Sehr gern, wir sprechen Deutsch. Mit der Taste Null erreichen Sie jederzeit die Rezeption. Für welche Daten möchten Sie buchen?",
+    "said": null,
+    "via": "speech",
+    "lang": "de-DE"
+   },
+   {
+    "role": "caller",
+    "text": "vom 12. bis 15. März zwei Erwachsene und unsere Tochter sie ist 7",
+    "said": "Vom zwölften bis fünfzehnten März, zwei Erwachsene und unsere Tochter, sie ist sieben.",
+    "via": "speech",
+    "lang": "de-DE"
+   },
+   {
+    "role": "agent",
+    "text": "Freitag, den zwölften März bis Montag, den fünfzehnten März, 2 Erwachsene und ein Kind, 7 Jahre alt. Unser Family Loft kostet insgesamt 906,92 US-Dollar für 3 Nächte. Steuern und Frühstück sind inklusive. Soll ich es für Sie reservieren?",
+    "said": null,
+    "via": "speech",
+    "lang": "de-DE"
+   },
+   {
+    "role": "twilio",
+    "text": "interrupt after 3599 ms: “Freitag, den zwölften März bis Montag, den fünfzehnten März,”",
+    "said": null,
+    "via": "interrupt",
+    "lang": "en-US"
+   },
+   {
+    "role": "caller",
+    "text": "Ja, ja, buchen Sie",
+    "said": null,
+    "via": "speech",
+    "lang": "de-DE"
+   },
+   {
+    "role": "agent",
+    "text": "Noch einmal zur Klarheit: Der Gesamtpreis beträgt 906,92 US-Dollar für 3 Nächte, inklusive Steuern. Soll ich reservieren?",
+    "said": null,
+    "via": "speech",
+    "lang": "de-DE"
+   },
+   {
+    "role": "caller",
+    "text": "Ja, gerne",
+    "said": null,
+    "via": "speech",
+    "lang": "de-DE"
+   },
+   {
+    "role": "agent",
+    "text": "Wunderbar. Auf welchen Namen darf ich reservieren?",
+    "said": null,
+    "via": "speech",
+    "lang": "de-DE"
+   },
+   {
+    "role": "caller",
+    "text": "Mein Name ist Jonas Weber",
+    "said": null,
+    "via": "speech",
+    "lang": "de-DE"
+   },
+   {
+    "role": "agent",
+    "text": "Vielen Dank, Jonas Weber. Unter welcher Telefonnummer erreichen wir Sie am besten? Ich kann auch die Nummer nehmen, von der Sie anrufen.",
+    "said": null,
+    "via": "speech",
+    "lang": "de-DE"
+   },
+   {
+    "role": "caller",
+    "text": "+49 151 2345 6789",
+    "said": "Plus vier neun, eins fünf eins, zwei drei vier fünf, sechs sieben acht neun",
+    "via": "speech",
+    "lang": "de-DE"
+   },
+   {
+    "role": "agent",
+    "text": "Ich fasse einmal alles zusammen. Family Loft, Freitag, den zwölften März bis Montag, den fünfzehnten März, 2 Erwachsene und ein Kind, 7 Jahre alt. Der Gesamtpreis beträgt 906,92 US-Dollar. Der Name lautet Jonas Weber. Telefon: plus 4 9 1, 5 1 2, 3 4 5, 6 7 8, 9. Soll ich die Reservierung vormerken?",
+    "said": null,
+    "via": "speech",
+    "lang": "de-DE"
+   },
+   {
+    "role": "caller",
+    "text": "Ja, das stimmt",
+    "said": null,
+    "via": "speech",
+    "lang": "de-DE"
+   },
+   {
+    "role": "agent",
+    "text": "Erledigt. Ihre Reservierungsnummer lautet L B 9 D F 4. Unsere Rezeption ruft Sie innerhalb einer Stunde an, um zu bestätigen und die Zahlung aufzunehmen. Vielen Dank für Ihren Anruf im Lantern Bay Inn. Auf Wiederhören!",
+    "said": null,
+    "via": "speech",
+    "lang": "de-DE"
+   }
+  ]
+ },
+ "commit": "47c4cc15059dba61d50e60410bddb2d7bcdd79f3",
+ "commit_short": "47c4cc1",
+ "code_dirty": false,
+ "recorded_at": "2026-12-07T11:18:46+00:00",
+ "recorded_date": "2026-12-07"
+}

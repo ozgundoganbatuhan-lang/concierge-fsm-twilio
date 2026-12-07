@@ -1,0 +1,37 @@
+{
+ "files": [
+  "__init__.py",
+  "agent.py",
+  "confirm.py",
+  "fsm.py",
+  "handoff.py",
+  "hotel.py",
+  "i18n.py",
+  "integrity.py",
+  "llm.py",
+  "nlu.py",
+  "pricing.py",
+  "replay.py",
+  "telemetry.py",
+  "redteam/__init__.py",
+  "redteam/scorecard.py"
+ ],
+ "sha256": {
+  "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "agent.py": "c9f4464a4d419e118d1880053d35560ef9aedc650154b211b25d0813cb9a3df6",
+  "confirm.py": "9689433799dcd48ac83d6dbf0fe80278f21d318ee848c88fdcac8e8fece935db",
+  "fsm.py": "cf57346713409e20a25d0205ea5d5b334595c338b529a79c507a3310784f2a38",
+  "handoff.py": "478491f12a39e982c9d0b875efff026aacd570fe9a745b18985cbb6048ec5455",
+  "hotel.py": "ec5165f2879d045b5545f6a4237ad9880c271a7b497d831b4581f43d8eac2db6",
+  "i18n.py": "11773c0dd9c7408fc613e4d05f594509081629f418a4c59bceed30090506400b",
+  "integrity.py": "8809f867a19156c8428ba62a0a851467aaf000a4ba8adf0bbfad542bdcf59f58",
+  "llm.py": "c325fbd18936dce37d69ba09722db7c6358f058e8d7387960f9a8bbb2e5d9aec",
+  "nlu.py": "7feecfed0429531872e22e90f703a7bd5e7cae5fb93c899be15feba5cc7b66b7",
+  "pricing.py": "a15c0f50c1fc3c0003764c1a53f5d8b3ca0d5514cc8c8742e4530adc35066126",
+  "replay.py": "ce94de28dfce8308d35ad77b53f1d8ae9bf984094ae1d4394f29efffa191b583",
+  "telemetry.py": "716320073ac79039e05121c86e2527c988db94c5acee5506f33514606c02ed06",
+  "redteam/__init__.py": "94a03044f58ff206938937046a5f653340004bf2750fcbd28455929b84e02a37",
+  "redteam/scorecard.py": "8ea5c10ac6213f6c8cbb51fa139c67c14616ad28c580051a1f153be15e067e9b"
+ },
+ "today": "2026-12-07"
+}

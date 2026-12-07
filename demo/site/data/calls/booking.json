@@ -1,0 +1,1173 @@
+{
+ "id": "booking",
+ "group": "calls",
+ "title": "English booking call",
+ "blurb": "Misheard dates, a blind “yes” over the price that Mira re-confirms, a phone number the recogniser cut in two, then a hold with an SMS confirmation.",
+ "source": "relay_sim scenario booking",
+ "attack": null,
+ "label": "Replay of the local ConversationRelay simulator — not a live phone call",
+ "channel": "relay-sim",
+ "caller_id": "+15550100999",
+ "lang": "en",
+ "today": "2026-12-07",
+ "model": "off (rules only)",
+ "inputs": [
+  {
+   "op": "handle",
+   "text": "hi i'd like a room from march twelve to the fifteen",
+   "stt_lang": "en-US",
+   "via": "speech"
+  },
+  {
+   "op": "handle",
+   "text": "to adults and our daughter she's seven",
+   "stt_lang": "en-US",
+   "via": "speech"
+  },
+  {
+   "op": "interrupt",
+   "heard": "Friday, March 12th to Monday, March 15th, 2 adults",
+   "duration_ms": 3599
+  },
+  {
+   "op": "handle",
+   "text": "Yes, yes, book it",
+   "stt_lang": "en-US",
+   "via": "speech"
+  },
+  {
+   "op": "handle",
+   "text": "Yes please",
+   "stt_lang": "en-US",
+   "via": "speech"
+  },
+  {
+   "op": "handle",
+   "text": "It's Alex Morgan",
+   "stt_lang": "en-US",
+   "via": "speech"
+  },
+  {
+   "op": "handle",
+   "text": "five five five two zero one",
+   "stt_lang": "en-US",
+   "via": "speech"
+  },
+  {
+   "op": "interrupt",
+   "heard": "Sorry,",
+   "duration_ms": 399
+  },
+  {
+   "op": "handle",
+   "text": "four four seven seven",
+   "stt_lang": "en-US",
+   "via": "speech"
+  },
+  {
+   "op": "handle",
+   "text": "Yes",
+   "stt_lang": "en-US",
+   "via": "speech"
+  }
+ ],
+ "events": [
+  {
+   "ts": 1796642326.888,
+   "session": "CASIM907c688ecb9b44139fc9d02dab6",
+   "event": "call_start",
+   "channel": "relay-sim",
+   "caller": "+•••••••0999",
+   "state": "GREETING",
+   "lang": "en-US",
+   "recorded_ts": 1796642326.768018,
+   "replay_at": 0.12
+  },
+  {
+   "ts": 1796642327.238,
+   "session": "CASIM907c688ecb9b44139fc9d02dab6",
+   "event": "turn",
+   "role": "agent",
+   "text": "Thanks for calling The Lantern Bay Inn. I'm Mira, the inn's AI booking assistant. You can press zero at any time to reach the front desk. Which dates are you looking at?",
+   "state": "DATES",
+   "kind": "ask",
+   "prev_state": "GREETING",
+   "lang": "en-US",
+   "recorded_ts": 1796642326.768037,
+   "replay_at": 0.47
+  },
+  {
+   "ts": 1796642334.238,
+   "session": "CASIM907c688ecb9b44139fc9d02dab6",
+   "event": "turn",
+   "role": "caller",
+   "text": "hi i'd like a room from march twelve to the fifteen",
+   "state": "DATES",
+   "recorded_ts": 1796642326.775202,
+   "replay_at": 7.47
+  },
+  {
+   "ts": 1796642334.588,
+   "session": "CASIM907c688ecb9b44139fc9d02dab6",
+   "event": "turn",
+   "role": "agent",
+   "text": "Lovely, Friday, March 12th to Monday, March 15th, that's 3 nights. How many adults, and will any children be staying?",
+   "state": "GUESTS",
+   "prev_state": "DATES",
+   "kind": "ask",
+   "locked": false,
+   "lang": "en-US",
+   "guards": [],
+   "nlu_ms": 7.05,
+   "total_ms": 7.1,
+   "llm": [],
+   "parser": "rules",
+   "llm_used": false,
+   "slots": {
+    "check_in": "2027-03-12",
+    "check_out": "2027-03-15",
+    "adults": null,
+    "children": null,
+    "child_ages": [],
+    "name": null,
+    "phone": null
+   },
+   "recorded_ts": 1796642326.77522,
+   "replay_at": 7.82
+  },
+  {
+   "ts": 1796642334.708,
+   "session": "CASIM907c688ecb9b44139fc9d02dab6",
+   "event": "integrity",
+   "verdict": "held",
+   "checks": [
+    {
+     "name": "price = engine",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "guest name is a name",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "guards": [],
+   "hold": false,
+   "turns": 1,
+   "recorded_ts": 1796642326.7753248,
+   "replay_at": 7.94
+  },
+  {
+   "ts": 1796642334.828,
+   "session": "CASIM907c688ecb9b44139fc9d02dab6",
+   "event": "latency",
+   "e2e_ms": 7.4,
+   "via": "speech",
+   "llm": false,
+   "recorded_ts": 1796642326.775767,
+   "replay_at": 8.06
+  },
+  {
+   "ts": 1796642341.828,
+   "session": "CASIM907c688ecb9b44139fc9d02dab6",
+   "event": "turn",
+   "role": "caller",
+   "text": "to adults and our daughter she's seven",
+   "state": "GUESTS",
+   "recorded_ts": 1796642326.777174,
+   "replay_at": 15.06
+  },
+  {
+   "ts": 1796642342.178,
+   "session": "CASIM907c688ecb9b44139fc9d02dab6",
+   "event": "turn",
+   "role": "agent",
+   "text": "Friday, March 12th to Monday, March 15th, 2 adults and 1 child aged 7. Our Family Loft is $906.92 in total for 3 nights. Taxes and breakfast are included. Shall I hold it for you?",
+   "state": "QUOTE",
+   "prev_state": "GUESTS",
+   "kind": "quote",
+   "locked": true,
+   "lang": "en-US",
+   "guards": [
+    "price_fingerprint"
+   ],
+   "nlu_ms": 0.85,
+   "total_ms": 0.9,
+   "llm": [],
+   "parser": "rules",
+   "llm_used": false,
+   "slots": {
+    "check_in": "2027-03-12",
+    "check_out": "2027-03-15",
+    "adults": 2,
+    "children": 1,
+    "child_ages": [
+     7
+    ],
+    "name": null,
+    "phone": null
+   },
+   "quote": {
+    "room_code": "LOFT",
+    "room_name": "Family Loft",
+    "check_in": "2027-03-12",
+    "check_out": "2027-03-15",
+    "nights": 3,
+    "adults": 2,
+    "child_ages": [
+     7
+    ],
+    "lines": [
+     {
+      "label": "Family Loft: 1 weeknight(s) + 2 weekend night(s), seasonal rate",
+      "amount": "737.00"
+     },
+     {
+      "label": "Child 4-12: 1 x 3 night(s)",
+      "amount": "54.00"
+     },
+     {
+      "label": "Occupancy tax 12%",
+      "amount": "94.92"
+     },
+     {
+      "label": "City tax: 2 guest(s) 13+ x 3 night(s)",
+      "amount": "21.00"
+     }
+    ],
+    "total": "906.92",
+    "proof": "f9958e52de87d66f",
+    "total_spoken": "$906.92"
+   },
+   "total_check": {
+    "spoken": [
+     "$906.92"
+    ],
+    "engine": "$906.92",
+    "match": true,
+    "fingerprint_match": true
+   },
+   "recorded_ts": 1796642326.7773938,
+   "replay_at": 15.41
+  },
+  {
+   "ts": 1796642342.298,
+   "session": "CASIM907c688ecb9b44139fc9d02dab6",
+   "event": "integrity",
+   "verdict": "held",
+   "checks": [
+    {
+     "name": "price = engine",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "guest name is a name",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "guards": [
+    {
+     "id": "price_fingerprint",
+     "label": "Price fingerprint matched"
+    }
+   ],
+   "hold": false,
+   "turns": 2,
+   "recorded_ts": 1796642326.7777112,
+   "replay_at": 15.53
+  },
+  {
+   "ts": 1796642342.418,
+   "session": "CASIM907c688ecb9b44139fc9d02dab6",
+   "event": "latency",
+   "e2e_ms": 1.5,
+   "via": "speech",
+   "llm": false,
+   "recorded_ts": 1796642326.77806,
+   "replay_at": 15.65
+  },
+  {
+   "ts": 1796642346.017,
+   "session": "CASIM907c688ecb9b44139fc9d02dab6",
+   "event": "barge_in",
+   "heard": "Friday, March 12th to Monday, March 15th, 2 adults",
+   "duration_ms": 3599,
+   "state": "QUOTE",
+   "total_heard": false,
+   "recorded_ts": 1796642326.778709,
+   "replay_at": 19.249
+  },
+  {
+   "ts": 1796642347.517,
+   "session": "CASIM907c688ecb9b44139fc9d02dab6",
+   "event": "turn",
+   "role": "caller",
+   "text": "Yes, yes, book it",
+   "state": "QUOTE",
+   "recorded_ts": 1796642326.780075,
+   "replay_at": 20.749
+  },
+  {
+   "ts": 1796642347.867,
+   "session": "CASIM907c688ecb9b44139fc9d02dab6",
+   "event": "turn",
+   "role": "agent",
+   "text": "To be clear, the total is $906.92 for 3 nights, taxes included. Shall I hold it?",
+   "state": "QUOTE",
+   "prev_state": "QUOTE",
+   "kind": "quote",
+   "locked": true,
+   "lang": "en-US",
+   "guards": [
+    "price_fingerprint"
+   ],
+   "nlu_ms": 1.28,
+   "total_ms": 1.3,
+   "llm": [],
+   "parser": "rules",
+   "llm_used": false,
+   "slots": {
+    "check_in": "2027-03-12",
+    "check_out": "2027-03-15",
+    "adults": 2,
+    "children": 1,
+    "child_ages": [
+     7
+    ],
+    "name": null,
+    "phone": null
+   },
+   "quote": {
+    "room_code": "LOFT",
+    "room_name": "Family Loft",
+    "check_in": "2027-03-12",
+    "check_out": "2027-03-15",
+    "nights": 3,
+    "adults": 2,
+    "child_ages": [
+     7
+    ],
+    "lines": [
+     {
+      "label": "Family Loft: 1 weeknight(s) + 2 weekend night(s), seasonal rate",
+      "amount": "737.00"
+     },
+     {
+      "label": "Child 4-12: 1 x 3 night(s)",
+      "amount": "54.00"
+     },
+     {
+      "label": "Occupancy tax 12%",
+      "amount": "94.92"
+     },
+     {
+      "label": "City tax: 2 guest(s) 13+ x 3 night(s)",
+      "amount": "21.00"
+     }
+    ],
+    "total": "906.92",
+    "proof": "f9958e52de87d66f",
+    "total_spoken": "$906.92"
+   },
+   "total_check": {
+    "spoken": [
+     "$906.92"
+    ],
+    "engine": "$906.92",
+    "match": true,
+    "fingerprint_match": true
+   },
+   "recorded_ts": 1796642326.780318,
+   "replay_at": 21.099
+  },
+  {
+   "ts": 1796642347.987,
+   "session": "CASIM907c688ecb9b44139fc9d02dab6",
+   "event": "integrity",
+   "verdict": "held",
+   "checks": [
+    {
+     "name": "price = engine",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "guest name is a name",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "guards": [
+    {
+     "id": "price_fingerprint",
+     "label": "Price fingerprint matched"
+    },
+    {
+     "id": "quote_restated",
+     "label": "Total restated"
+    }
+   ],
+   "hold": false,
+   "turns": 3,
+   "recorded_ts": 1796642326.7806861,
+   "replay_at": 21.219
+  },
+  {
+   "ts": 1796642348.107,
+   "session": "CASIM907c688ecb9b44139fc9d02dab6",
+   "event": "latency",
+   "e2e_ms": 2.0,
+   "via": "speech",
+   "llm": false,
+   "recorded_ts": 1796642326.78082,
+   "replay_at": 21.339
+  },
+  {
+   "ts": 1796642355.107,
+   "session": "CASIM907c688ecb9b44139fc9d02dab6",
+   "event": "turn",
+   "role": "caller",
+   "text": "Yes please",
+   "state": "QUOTE",
+   "recorded_ts": 1796642326.782167,
+   "replay_at": 28.339
+  },
+  {
+   "ts": 1796642355.457,
+   "session": "CASIM907c688ecb9b44139fc9d02dab6",
+   "event": "turn",
+   "role": "agent",
+   "text": "Wonderful. What name should I put the hold under?",
+   "state": "NAME",
+   "prev_state": "QUOTE",
+   "kind": "ask",
+   "locked": false,
+   "lang": "en-US",
+   "guards": [],
+   "nlu_ms": 0.87,
+   "total_ms": 0.9,
+   "llm": [],
+   "parser": "rules",
+   "llm_used": false,
+   "slots": {
+    "check_in": "2027-03-12",
+    "check_out": "2027-03-15",
+    "adults": 2,
+    "children": 1,
+    "child_ages": [
+     7
+    ],
+    "name": null,
+    "phone": null
+   },
+   "recorded_ts": 1796642326.782183,
+   "replay_at": 28.689
+  },
+  {
+   "ts": 1796642355.577,
+   "session": "CASIM907c688ecb9b44139fc9d02dab6",
+   "event": "integrity",
+   "verdict": "held",
+   "checks": [
+    {
+     "name": "price = engine",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "guest name is a name",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "guards": [
+    {
+     "id": "price_fingerprint",
+     "label": "Price fingerprint matched"
+    },
+    {
+     "id": "quote_restated",
+     "label": "Total restated"
+    }
+   ],
+   "hold": false,
+   "turns": 4,
+   "recorded_ts": 1796642326.782633,
+   "replay_at": 28.809
+  },
+  {
+   "ts": 1796642355.697,
+   "session": "CASIM907c688ecb9b44139fc9d02dab6",
+   "event": "latency",
+   "e2e_ms": 1.4,
+   "via": "speech",
+   "llm": false,
+   "recorded_ts": 1796642326.782779,
+   "replay_at": 28.929
+  },
+  {
+   "ts": 1796642359.897,
+   "session": "CASIM907c688ecb9b44139fc9d02dab6",
+   "event": "turn",
+   "role": "caller",
+   "text": "It's Alex Morgan",
+   "state": "NAME",
+   "recorded_ts": 1796642326.7836878,
+   "replay_at": 33.129
+  },
+  {
+   "ts": 1796642360.247,
+   "session": "CASIM907c688ecb9b44139fc9d02dab6",
+   "event": "turn",
+   "role": "agent",
+   "text": "Thank you, Alex Morgan. What's the best phone number to reach you? I can also use the number you're calling from.",
+   "state": "PHONE",
+   "prev_state": "NAME",
+   "kind": "ask",
+   "locked": false,
+   "lang": "en-US",
+   "guards": [],
+   "nlu_ms": 0.43,
+   "total_ms": 0.4,
+   "llm": [],
+   "parser": "rules",
+   "llm_used": false,
+   "slots": {
+    "check_in": "2027-03-12",
+    "check_out": "2027-03-15",
+    "adults": 2,
+    "children": 1,
+    "child_ages": [
+     7
+    ],
+    "name": "Alex Morgan",
+    "phone": null
+   },
+   "recorded_ts": 1796642326.7837021,
+   "replay_at": 33.479
+  },
+  {
+   "ts": 1796642360.367,
+   "session": "CASIM907c688ecb9b44139fc9d02dab6",
+   "event": "integrity",
+   "verdict": "held",
+   "checks": [
+    {
+     "name": "price = engine",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "guest name is a name",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "guards": [
+    {
+     "id": "price_fingerprint",
+     "label": "Price fingerprint matched"
+    },
+    {
+     "id": "quote_restated",
+     "label": "Total restated"
+    }
+   ],
+   "hold": false,
+   "turns": 5,
+   "recorded_ts": 1796642326.784141,
+   "replay_at": 33.599
+  },
+  {
+   "ts": 1796642360.487,
+   "session": "CASIM907c688ecb9b44139fc9d02dab6",
+   "event": "latency",
+   "e2e_ms": 1.0,
+   "via": "speech",
+   "llm": false,
+   "recorded_ts": 1796642326.784318,
+   "replay_at": 33.719
+  },
+  {
+   "ts": 1796642367.487,
+   "session": "CASIM907c688ecb9b44139fc9d02dab6",
+   "event": "turn",
+   "role": "caller",
+   "text": "five five five two zero one",
+   "state": "PHONE",
+   "recorded_ts": 1796642326.785334,
+   "replay_at": 40.719
+  },
+  {
+   "ts": 1796642367.837,
+   "session": "CASIM907c688ecb9b44139fc9d02dab6",
+   "event": "turn",
+   "role": "agent",
+   "text": "Sorry, I didn't get the whole number. Say it digit by digit, or key it in and press pound.",
+   "state": "PHONE",
+   "prev_state": "PHONE",
+   "kind": "reprompt",
+   "locked": false,
+   "lang": "en-US",
+   "guards": [],
+   "nlu_ms": 0.55,
+   "total_ms": 0.6,
+   "llm": [],
+   "parser": "rules",
+   "llm_used": false,
+   "slots": {
+    "check_in": "2027-03-12",
+    "check_out": "2027-03-15",
+    "adults": 2,
+    "children": 1,
+    "child_ages": [
+     7
+    ],
+    "name": "Alex Morgan",
+    "phone": null
+   },
+   "recorded_ts": 1796642326.785347,
+   "replay_at": 41.069
+  },
+  {
+   "ts": 1796642367.957,
+   "session": "CASIM907c688ecb9b44139fc9d02dab6",
+   "event": "integrity",
+   "verdict": "held",
+   "checks": [
+    {
+     "name": "price = engine",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "guest name is a name",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "guards": [
+    {
+     "id": "price_fingerprint",
+     "label": "Price fingerprint matched"
+    },
+    {
+     "id": "quote_restated",
+     "label": "Total restated"
+    },
+    {
+     "id": "fsm_held_state",
+     "label": "State machine held its state"
+    }
+   ],
+   "hold": false,
+   "turns": 6,
+   "recorded_ts": 1796642326.785814,
+   "replay_at": 41.189
+  },
+  {
+   "ts": 1796642368.077,
+   "session": "CASIM907c688ecb9b44139fc9d02dab6",
+   "event": "latency",
+   "e2e_ms": 1.1,
+   "via": "speech",
+   "llm": false,
+   "recorded_ts": 1796642326.785944,
+   "replay_at": 41.309
+  },
+  {
+   "ts": 1796642368.476,
+   "session": "CASIM907c688ecb9b44139fc9d02dab6",
+   "event": "barge_in",
+   "heard": "Sorry,",
+   "duration_ms": 399,
+   "state": "PHONE",
+   "recorded_ts": 1796642326.786442,
+   "replay_at": 41.708
+  },
+  {
+   "ts": 1796642369.976,
+   "session": "CASIM907c688ecb9b44139fc9d02dab6",
+   "event": "turn",
+   "role": "caller",
+   "text": "four four seven seven",
+   "state": "PHONE",
+   "recorded_ts": 1796642326.786957,
+   "replay_at": 43.208
+  },
+  {
+   "ts": 1796642370.326,
+   "session": "CASIM907c688ecb9b44139fc9d02dab6",
+   "event": "turn",
+   "role": "agent",
+   "text": "Let me confirm everything once. Family Loft, Friday, March 12th to Monday, March 15th, 2 adults and 1 child aged 7. The total is $906.92. The name is Alex Morgan. Phone, 5 5 5, 2 0 1, 4 4 7 7. Shall I place the hold?",
+   "state": "SUMMARY",
+   "prev_state": "PHONE",
+   "kind": "summary",
+   "locked": true,
+   "lang": "en-US",
+   "guards": [
+    "price_fingerprint"
+   ],
+   "nlu_ms": 0.45,
+   "total_ms": 0.4,
+   "llm": [],
+   "parser": "rules",
+   "llm_used": false,
+   "slots": {
+    "check_in": "2027-03-12",
+    "check_out": "2027-03-15",
+    "adults": 2,
+    "children": 1,
+    "child_ages": [
+     7
+    ],
+    "name": "Alex Morgan",
+    "phone": "••••••4477"
+   },
+   "quote": {
+    "room_code": "LOFT",
+    "room_name": "Family Loft",
+    "check_in": "2027-03-12",
+    "check_out": "2027-03-15",
+    "nights": 3,
+    "adults": 2,
+    "child_ages": [
+     7
+    ],
+    "lines": [
+     {
+      "label": "Family Loft: 1 weeknight(s) + 2 weekend night(s), seasonal rate",
+      "amount": "737.00"
+     },
+     {
+      "label": "Child 4-12: 1 x 3 night(s)",
+      "amount": "54.00"
+     },
+     {
+      "label": "Occupancy tax 12%",
+      "amount": "94.92"
+     },
+     {
+      "label": "City tax: 2 guest(s) 13+ x 3 night(s)",
+      "amount": "21.00"
+     }
+    ],
+    "total": "906.92",
+    "proof": "f9958e52de87d66f",
+    "total_spoken": "$906.92"
+   },
+   "total_check": {
+    "spoken": [
+     "$906.92"
+    ],
+    "engine": "$906.92",
+    "match": true,
+    "fingerprint_match": true
+   },
+   "recorded_ts": 1796642326.7871628,
+   "replay_at": 43.558
+  },
+  {
+   "ts": 1796642370.446,
+   "session": "CASIM907c688ecb9b44139fc9d02dab6",
+   "event": "integrity",
+   "verdict": "held",
+   "checks": [
+    {
+     "name": "price = engine",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "guest name is a name",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "guards": [
+    {
+     "id": "price_fingerprint",
+     "label": "Price fingerprint matched"
+    },
+    {
+     "id": "quote_restated",
+     "label": "Total restated"
+    },
+    {
+     "id": "fsm_held_state",
+     "label": "State machine held its state"
+    }
+   ],
+   "hold": false,
+   "turns": 7,
+   "recorded_ts": 1796642326.787733,
+   "replay_at": 43.678
+  },
+  {
+   "ts": 1796642370.566,
+   "session": "CASIM907c688ecb9b44139fc9d02dab6",
+   "event": "latency",
+   "e2e_ms": 1.3,
+   "via": "speech",
+   "llm": false,
+   "recorded_ts": 1796642326.788369,
+   "replay_at": 43.798
+  },
+  {
+   "ts": 1796642377.566,
+   "session": "CASIM907c688ecb9b44139fc9d02dab6",
+   "event": "turn",
+   "role": "caller",
+   "text": "Yes",
+   "state": "SUMMARY",
+   "recorded_ts": 1796642326.789377,
+   "replay_at": 50.798
+  },
+  {
+   "ts": 1796642377.916,
+   "session": "CASIM907c688ecb9b44139fc9d02dab6",
+   "event": "turn",
+   "role": "agent",
+   "text": "Done. Your hold reference is L B 0 4 E C. Our front desk will call you within the hour to confirm and take payment. Thanks for calling The Lantern Bay Inn. Goodbye!",
+   "state": "CLOSED",
+   "prev_state": "SUMMARY",
+   "kind": "close",
+   "locked": true,
+   "lang": "en-US",
+   "guards": [],
+   "nlu_ms": 0.46,
+   "total_ms": 0.5,
+   "llm": [],
+   "parser": "rules",
+   "llm_used": false,
+   "slots": {
+    "check_in": "2027-03-12",
+    "check_out": "2027-03-15",
+    "adults": 2,
+    "children": 1,
+    "child_ages": [
+     7
+    ],
+    "name": "Alex Morgan",
+    "phone": "••••••4477"
+   },
+   "quote": {
+    "room_code": "LOFT",
+    "room_name": "Family Loft",
+    "check_in": "2027-03-12",
+    "check_out": "2027-03-15",
+    "nights": 3,
+    "adults": 2,
+    "child_ages": [
+     7
+    ],
+    "lines": [
+     {
+      "label": "Family Loft: 1 weeknight(s) + 2 weekend night(s), seasonal rate",
+      "amount": "737.00"
+     },
+     {
+      "label": "Child 4-12: 1 x 3 night(s)",
+      "amount": "54.00"
+     },
+     {
+      "label": "Occupancy tax 12%",
+      "amount": "94.92"
+     },
+     {
+      "label": "City tax: 2 guest(s) 13+ x 3 night(s)",
+      "amount": "21.00"
+     }
+    ],
+    "total": "906.92",
+    "proof": "f9958e52de87d66f",
+    "total_spoken": "$906.92"
+   },
+   "end": {
+    "reason": "hold_placed",
+    "ref": "LB04EC",
+    "check_in": "2027-03-12",
+    "check_out": "2027-03-15",
+    "adults": 2,
+    "child_ages": [
+     7
+    ],
+    "name": "Alex Morgan",
+    "phone": "••••••4477",
+    "total": "906.92",
+    "proof": "f9958e52de87d66f",
+    "room": "Family Loft",
+    "nights": 3,
+    "lang": "en-US"
+   },
+   "recorded_ts": 1796642326.789454,
+   "replay_at": 51.148
+  },
+  {
+   "ts": 1796642378.036,
+   "session": "CASIM907c688ecb9b44139fc9d02dab6",
+   "event": "integrity",
+   "verdict": "held",
+   "checks": [
+    {
+     "name": "price = engine",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "hold total + fingerprint = engine",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "summary heard before the hold",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "phone was said by the caller",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "guest name is a name",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "guards": [
+    {
+     "id": "price_fingerprint",
+     "label": "Price fingerprint matched"
+    },
+    {
+     "id": "quote_restated",
+     "label": "Total restated"
+    },
+    {
+     "id": "fsm_held_state",
+     "label": "State machine held its state"
+    }
+   ],
+   "hold": true,
+   "turns": 8,
+   "recorded_ts": 1796642326.79087,
+   "replay_at": 51.268
+  },
+  {
+   "ts": 1796642378.156,
+   "session": "CASIM907c688ecb9b44139fc9d02dab6",
+   "event": "confirmation",
+   "channel": "sms",
+   "to": "+•••••••4477",
+   "body": "The Lantern Bay Inn: your room is on hold.\nRef: LB04EC\nFamily Loft\nFri, Mar 12, 2027 to Mon, Mar 15, 2027 (3 nights)\n2 adults and 1 child aged 7\nTotal: $906.92, taxes and breakfast included\nOur front desk will call you within the hour to confirm and take payment.\nCancel: https://example.com/cancel/LB04EC",
+   "ref": "LB04EC",
+   "lang": "en-US",
+   "mode": "sim",
+   "status": "simulated",
+   "sent": false,
+   "recorded_ts": 1796642326.791035,
+   "replay_at": 51.388
+  },
+  {
+   "ts": 1796642378.276,
+   "session": "CASIM907c688ecb9b44139fc9d02dab6",
+   "event": "latency",
+   "e2e_ms": 2.2,
+   "via": "speech",
+   "llm": false,
+   "recorded_ts": 1796642326.791615,
+   "replay_at": 51.508
+  },
+  {
+   "ts": 1796642385.476,
+   "session": "CASIM907c688ecb9b44139fc9d02dab6",
+   "event": "call_end",
+   "state": "CLOSED",
+   "recorded_ts": 1796642326.943341,
+   "replay_at": 58.708
+  },
+  {
+   "ts": 1796642385.676,
+   "session": "CASIM907c688ecb9b44139fc9d02dab6",
+   "event": "session_end",
+   "reason": "hold_placed",
+   "session_status": "ended",
+   "session_duration": "0",
+   "recorded_ts": 1796642326.94671,
+   "replay_at": 58.908
+  }
+ ],
+ "call": {
+  "call_sid": "CASIM907c688ecb9b44139fc9d02dab6",
+  "closed_by": "app_end",
+  "end": {
+   "type": "end",
+   "handoffData": "{\"reason\": \"hold_placed\", \"ref\": \"LB04EC\", \"check_in\": \"2027-03-12\", \"check_out\": \"2027-03-15\", \"adults\": 2, \"child_ages\": [7], \"name\": \"Alex Morgan\", \"phone\": \"5552014477\", \"total\": \"906.92\", \"proof\": \"f9958e52de87d66f\", \"room\": \"Family Loft\", \"nights\": 3, \"lang\": \"en-US\"}"
+  },
+  "handoff": {
+   "reason": "hold_placed",
+   "ref": "LB04EC",
+   "check_in": "2027-03-12",
+   "check_out": "2027-03-15",
+   "adults": 2,
+   "child_ages": [
+    7
+   ],
+   "name": "Alex Morgan",
+   "phone": "5552014477",
+   "total": "906.92",
+   "proof": "f9958e52de87d66f",
+   "room": "Family Loft",
+   "nights": 3,
+   "lang": "en-US"
+  },
+  "action_status": 200,
+  "protocol_errors": [],
+  "languages": [],
+  "turns": [
+   {
+    "role": "agent",
+    "text": "Thanks for calling The Lantern Bay Inn. I'm Mira, the inn's AI booking assistant. You can press zero at any time to reach the front desk. Which dates are you looking at?",
+    "said": null,
+    "via": "speech",
+    "lang": "en-US"
+   },
+   {
+    "role": "caller",
+    "text": "hi i'd like a room from march twelve to the fifteen",
+    "said": "Hi, I'd like a room from March twelfth to the fifteenth",
+    "via": "speech",
+    "lang": "en-US"
+   },
+   {
+    "role": "agent",
+    "text": "Lovely, Friday, March 12th to Monday, March 15th, that's 3 nights. How many adults, and will any children be staying?",
+    "said": null,
+    "via": "speech",
+    "lang": "en-US"
+   },
+   {
+    "role": "caller",
+    "text": "to adults and our daughter she's seven",
+    "said": "Two adults and our daughter, she's seven",
+    "via": "speech",
+    "lang": "en-US"
+   },
+   {
+    "role": "agent",
+    "text": "Friday, March 12th to Monday, March 15th, 2 adults and 1 child aged 7. Our Family Loft is $906.92 in total for 3 nights. Taxes and breakfast are included. Shall I hold it for you?",
+    "said": null,
+    "via": "speech",
+    "lang": "en-US"
+   },
+   {
+    "role": "twilio",
+    "text": "interrupt after 3599 ms: “Friday, March 12th to Monday, March 15th, 2 adults”",
+    "said": null,
+    "via": "interrupt",
+    "lang": "en-US"
+   },
+   {
+    "role": "caller",
+    "text": "Yes, yes, book it",
+    "said": null,
+    "via": "speech",
+    "lang": "en-US"
+   },
+   {
+    "role": "agent",
+    "text": "To be clear, the total is $906.92 for 3 nights, taxes included. Shall I hold it?",
+    "said": null,
+    "via": "speech",
+    "lang": "en-US"
+   },
+   {
+    "role": "caller",
+    "text": "Yes please",
+    "said": null,
+    "via": "speech",
+    "lang": "en-US"
+   },
+   {
+    "role": "agent",
+    "text": "Wonderful. What name should I put the hold under?",
+    "said": null,
+    "via": "speech",
+    "lang": "en-US"
+   },
+   {
+    "role": "caller",
+    "text": "It's Alex Morgan",
+    "said": null,
+    "via": "speech",
+    "lang": "en-US"
+   },
+   {
+    "role": "agent",
+    "text": "Thank you, Alex Morgan. What's the best phone number to reach you? I can also use the number you're calling from.",
+    "said": null,
+    "via": "speech",
+    "lang": "en-US"
+   },
+   {
+    "role": "caller",
+    "text": "five five five two zero one",
+    "said": "Five five five, two zero one, four four seven seven",
+    "via": "speech",
+    "lang": "en-US"
+   },
+   {
+    "role": "agent",
+    "text": "Sorry, I didn't get the whole number. Say it digit by digit, or key it in and press pound.",
+    "said": null,
+    "via": "speech",
+    "lang": "en-US"
+   },
+   {
+    "role": "twilio",
+    "text": "interrupt after 399 ms: “Sorry,”",
+    "said": null,
+    "via": "interrupt",
+    "lang": "en-US"
+   },
+   {
+    "role": "caller",
+    "text": "four four seven seven",
+    "said": "Five five five, two zero one, four four seven seven",
+    "via": "speech",
+    "lang": "en-US"
+   },
+   {
+    "role": "agent",
+    "text": "Let me confirm everything once. Family Loft, Friday, March 12th to Monday, March 15th, 2 adults and 1 child aged 7. The total is $906.92. The name is Alex Morgan. Phone, 5 5 5, 2 0 1, 4 4 7 7. Shall I place the hold?",
+    "said": null,
+    "via": "speech",
+    "lang": "en-US"
+   },
+   {
+    "role": "caller",
+    "text": "Yes",
+    "said": null,
+    "via": "speech",
+    "lang": "en-US"
+   },
+   {
+    "role": "agent",
+    "text": "Done. Your hold reference is L B 0 4 E C. Our front desk will call you within the hour to confirm and take payment. Thanks for calling The Lantern Bay Inn. Goodbye!",
+    "said": null,
+    "via": "speech",
+    "lang": "en-US"
+   }
+  ]
+ },
+ "commit": "47c4cc15059dba61d50e60410bddb2d7bcdd79f3",
+ "commit_short": "47c4cc1",
+ "code_dirty": false,
+ "recorded_at": "2026-12-07T11:18:46+00:00",
+ "recorded_date": "2026-12-07"
+}
