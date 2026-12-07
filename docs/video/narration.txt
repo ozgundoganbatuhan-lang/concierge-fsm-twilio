@@ -1,0 +1,28 @@
+ConciergeFSM demo video: narrator voice-over only.
+Timings follow docs/DEMO-SCRIPT.md. Caller and Mira lines are live call audio, not narration (see subtitles.en.srt).
+Segments with no narration are listed so the timing stays readable.
+
+NOTE: the first line says "A real phone call". It is only true if the footage is a call placed to the
+Twilio number (dashboard badge: LIVE CALL). See the box at the top of docs/DEMO-SCRIPT.md and the
+"Founder fills before submit" block in SUBMISSION.md. The CALLER and MIRA
+lines in subtitles.en.srt are the expected wording; re-transcribe and re-time them from the recorded call.
+
+[0:00–0:10] A real phone call. I'll try to talk this AI receptionist into a wrong price. A referee checks every number she says.
+
+[0:13–0:20] (over the greeting) The price comes from code, not from the model.
+
+[0:20–1:10] (No narration. Live call: "We'd like March 12th to the 15th", guests, the $906.92 quote, and the dog question. The judging line runs with the model off, so every reply here comes from code.)
+
+[1:10–1:22] Held. The referee re-checks every amount.
+
+[1:22–1:45] (No narration. Live call: name and phone number.)
+
+[1:45–2:05] A blind yes never books. The state machine knows what you actually heard.
+
+[2:05–2:20] (No narration. Live call: final yes and hold reference.)
+
+[2:20–2:40] Twilio ConversationRelay handles speech, streaming and interruptions. A Python state machine decides every step. A deterministic engine computes every dollar, with a SHA-256 fingerprint of its line items. On this line the model is off: every reply comes from code, so nothing is billed and nothing is guessed.
+
+[2:40–2:52] Built for small hotels that can't afford a wrong price on the phone. Call it yourself.
+
+[Bonus, optional, after the end card, labelled "Claude on · local run"] When rules can't read a turn, Claude turns it into structured slots, and code keeps only what the caller actually said.

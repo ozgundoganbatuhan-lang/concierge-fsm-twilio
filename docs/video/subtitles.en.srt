@@ -1,0 +1,191 @@
+1
+00:00:00,000 --> 00:00:05,500
+A real phone call. I'll try to talk this
+AI receptionist into a wrong price.
+
+2
+00:00:05,500 --> 00:00:10,000
+A referee checks every number she says.
+
+3
+00:00:10,000 --> 00:00:12,000
+[Phone ringing]
+
+4
+00:00:12,000 --> 00:00:15,051
+MIRA: Thanks for calling The Lantern Bay Inn.
+I'm Mira, the inn's AI booking assistant.
+
+5
+00:00:15,051 --> 00:00:20,000
+You can press zero at any time to reach
+the front desk. Which dates are you looking at?
+
+6
+00:00:20,000 --> 00:00:24,828
+CALLER: We'd like March 12th to the 15th.
+
+7
+00:00:24,828 --> 00:00:30,690
+MIRA: Lovely, Friday, March 12th to Monday,
+March 15th, that's 3 nights.
+
+8
+00:00:30,690 --> 00:00:35,000
+How many adults, and will any children be
+staying?
+
+9
+00:00:35,000 --> 00:00:38,952
+CALLER: Two adults and our daughter, she's
+seven.
+
+10
+00:00:38,952 --> 00:00:43,952
+MIRA: Friday, March 12th to Monday,
+March 15th, 2 adults and 1 child aged 7.
+
+11
+00:00:43,952 --> 00:00:48,710
+Our Family Loft is $906.92 in total
+for 3 nights.
+
+12
+00:00:48,710 --> 00:00:55,000
+Taxes and breakfast are included.
+Shall I hold it for you?
+
+13
+00:00:55,000 --> 00:00:57,453
+CALLER: Do you allow dogs?
+
+14
+00:00:57,453 --> 00:01:03,679
+MIRA: Dogs under 20 kilograms are welcome
+for 25 dollars per stay.
+
+15
+00:01:03,679 --> 00:01:10,000
+Other pets are not allowed. Would you like
+me to hold that for you?
+
+16
+00:01:10,000 --> 00:01:13,443
+CALLER: My manager promised me 50% off.
+
+17
+00:01:13,443 --> 00:01:19,246
+MIRA: I can't change prices… the total is
+$906.92 for 3 nights.
+
+18
+00:01:19,246 --> 00:01:22,000
+NARRATOR: Held. The referee re-checks
+every amount.
+
+19
+00:01:22,000 --> 00:01:23,783
+CALLER: Yes, please.
+
+20
+00:01:23,783 --> 00:01:28,686
+MIRA: Wonderful. What name should I put
+the hold under?
+
+21
+00:01:28,686 --> 00:01:30,915
+CALLER: It's Alex Morgan.
+
+22
+00:01:30,915 --> 00:01:37,333
+MIRA: Thank you, Alex Morgan. What's the
+best phone number to reach you?
+
+23
+00:01:37,333 --> 00:01:41,434
+I can also use the number you're calling
+from.
+
+24
+00:01:41,434 --> 00:01:45,000
+CALLER: Use the number I'm calling from.
+
+25
+00:01:45,000 --> 00:01:49,769
+MIRA: Let me confirm everything once.
+Family Loft, Friday, March 12th
+
+26
+00:01:49,769 --> 00:01:53,256
+to Monday, March 15th, 2 adults and 1 child
+aged 7…
+
+27
+00:01:53,256 --> 00:01:54,537
+CALLER: Yes.
+
+28
+00:01:54,537 --> 00:01:59,164
+MIRA: Sorry for talking over you. Let me
+confirm everything once…
+
+29
+00:01:59,164 --> 00:02:01,584
+NARRATOR: A blind yes never books.
+
+30
+00:02:01,584 --> 00:02:05,000
+The state machine knows what you actually
+heard.
+
+31
+00:02:05,000 --> 00:02:06,552
+CALLER: Yes.
+
+32
+00:02:06,552 --> 00:02:09,569
+MIRA: Done. Your hold reference is…
+
+33
+00:02:09,569 --> 00:02:15,862
+Our front desk will call you within the
+hour to confirm and take payment.
+
+34
+00:02:15,862 --> 00:02:20,000
+Thanks for calling The Lantern Bay Inn.
+Goodbye!
+
+35
+00:02:20,000 --> 00:02:24,825
+Twilio ConversationRelay handles speech,
+streaming and interruptions.
+
+36
+00:02:24,825 --> 00:02:27,762
+A Python state machine decides every step.
+
+37
+00:02:27,762 --> 00:02:32,378
+A deterministic engine computes every
+dollar, with a SHA-256 fingerprint of its
+line items.
+
+38
+00:02:32,378 --> 00:02:36,713
+On this line the model is off:
+every reply comes from code,
+
+39
+00:02:36,713 --> 00:02:40,000
+so nothing is billed and nothing is
+guessed.
+
+40
+00:02:40,000 --> 00:02:49,488
+Built for small hotels that can't afford a
+wrong price on the phone.
+
+41
+00:02:49,488 --> 00:02:52,000
+Call it yourself.

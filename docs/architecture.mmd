@@ -1,0 +1,19 @@
+
+flowchart LR
+  Caller((Caller)) -- PSTN --> TW[Twilio Voice number]
+  TW -- webhook POST /voice --> APP[FastAPI]
+  APP -- TwiML Connect/ConversationRelay --> TW
+  TW <-- "wss /ws: setup · prompt · interrupt · dtmf / text tokens · end" --> APP
+  subgraph APP[FastAPI app]
+    WS[Relay handler] --> AG[CallAgent]
+    AG --> NLU[Rule NLU]
+    AG --> FSM[Dialog FSM]
+    FSM --> PE[Price engine + fingerprint]
+    FSM --> CARD[Fact card]
+    AG -. only if rules fail .-> CL[Claude: JSON slots]
+    CL -. grounded? .-> AG
+    AG --> HUB[Telemetry hub]
+  end
+  HUB -- SSE --> DASH[Live dashboard /]
+  TW -- action POST /connect-action with HandoffData --> APP
+  APP -- Dial --> DESK[Front desk]
